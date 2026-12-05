@@ -1014,6 +1014,20 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:2.8em;backgro
 .fkm-chips span{font-size:.72em;font-weight:700;padding:.4em .75em;border-radius:1em;background:#23252A;color:#C9CBC3}
 .fkm-dock{position:absolute;left:1em;right:1em;bottom:1em;display:flex;align-items:center;justify-content:space-between;background:#D6FF3D;color:#131416;border-radius:1em;padding:.75em 1em;font-weight:800;font-size:.88em}
 
+.valenne-shot{
+  display:grid;place-content:center;text-align:center;color:#fff4e3;
+  background:#26201d;
+  background-image:linear-gradient(#1b15138c,#1b1513d9),url("valenne-weboldal/Valenne_Restaurant.jpg");
+  background-position:center;background-size:cover;
+}
+.valenne-shot strong{font:400 12cqw/1 Georgia,serif;letter-spacing:.08em}
+.valenne-shot small{margin-top:1.2em;font-size:3cqw;letter-spacing:.22em;text-transform:uppercase}
+
+.country-tanya-shot{
+  background-image:linear-gradient(#1b151370,#1b1513d9),url("country-tanya-weboldal/assets/images/gallery/country_tanya_1_interior_sunlit.png");
+}
+.country-tanya-shot strong{font-size:8cqw}
+
 /* CRUSH & CRUST */
 .cc-shot{background:#20211d}
 .cc-shot iframe{
@@ -13761,104 +13775,61 @@ html, body {
         </template>
       </article>
 
-      <!-- Helyi szolgáltató -->
+      <!-- Valenne Restaurant -->
       <article class="work" data-reveal data-work="2">
         <button type="button" class="work-card" aria-haspopup="dialog" data-work-open>
-          <span class="work-media" style="--bg-tint:#EEF1F7">
+          <span class="work-media" style="--bg-tint:#EFE7DB">
             <span class="browser" aria-hidden="true">
-              <span class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">fenypont-villany.minta</span></span>
-              <span class="shot" data-shot>
-                <span class="ms vf">
-                  <span class="vf-nav" style="display:flex"><span class="vf-logo"><span class="vf-bolt"></span>FÉNYPONT</span><span class="vf-links"><span>Szolgáltatások</span><span>Munkaterület</span><span>Kérdések</span></span><span class="pill vf-btn">Visszahívást kérek</span></span>
-                  <span class="vf-hero" style="display:grid">
-                    <span>
-                      <span class="vf-chips" style="display:flex"><span>Előre egyeztetett időpont</span><span>Rendezett munkaterület</span></span>
-                      <span class="vf-title" style="display:block">Villanyszerelés gyorsan és <mark>tisztán.</mark></span>
-                      <span class="vf-p" style="display:block">Hibaelhárítás, felújítás és okosotthon-megoldások családi házakban és lakásokban.</span>
-                    </span>
-                    <span class="vf-form" style="display:block">
-                      <b>Kérj visszahívást</b><small>Írd le röviden, miben segíthetünk.</small>
-                      <span class="vf-f"><span class="vf-l">Név</span><span class="vf-box">Kiss Péter</span></span>
-                      <span class="vf-f sel"><span class="vf-l">Miben segíthetünk?</span><span class="vf-box">Hibaelhárítás</span></span>
-                      <span class="pill vf-send">Visszahívást kérek</span>
-                    </span>
-                  </span>
-                  <span class="vf-tiles" style="display:grid">
-                    <span class="vf-tile"><span class="vf-ico" style="display:grid"><i></i></span><b>Hibaelhárítás</b><span class="vt-d">Gyors állapotfelmérés</span></span>
-                    <span class="vf-tile"><span class="vf-ico sq" style="display:grid"><i></i></span><b>Lakásfelújítás</b><span class="vt-d">Teljes hálózatcsere</span></span>
-                    <span class="vf-tile"><span class="vf-ico tri" style="display:grid"><i></i></span><b>Okosotthon</b><span class="vt-d">Világítás, vezérlés</span></span>
-                    <span class="vf-tile"><span class="vf-ico" style="display:grid"><i></i></span><b>Mérőhely</b><span class="vt-d">Kialakítás, bővítés</span></span>
-                  </span>
-                </span>
+              <span class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">valenne.minta</span></span>
+              <span class="shot valenne-shot" data-shot>
+                <strong>VALENNE</strong>
+                <small>Restaurant</small>
               </span>
             </span>
             <span class="concept-tag">Bemutató koncepció</span>
           </span>
           <span class="work-meta">
             <span>
-              <span class="work-cat">Helyi szolgáltató</span>
-              <span class="work-title">Fénypont Villanyszerelés</span>
-              <span class="work-desc">Bizalomépítő, határozott oldal azonnal látható visszahíváskérővel.</span>
+              <span class="work-cat">Étterem</span>
+              <span class="work-title">Valenne Restaurant</span>
+              <span class="work-desc">Kétnyelvű éttermi weboldal étlappal és AI-asszisztenssel az asztalfoglaláshoz.</span>
             </span>
             <span class="work-open" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
           </span>
           <span class="sr-only">– nagyobb előnézet megnyitása</span>
         </button>
         <template data-detail>
-          <p class="wp-intro">Kontrasztos, gyakorlatias oldal egy villanyszerelő vállalkozásnak. A látogató többnyire gyors segítséget keres, ezért a visszahíváskérő űrlap már az első képernyőn ott van.</p>
-          <h3>Mire figyeltünk a tervezésnél?</h3>
-          <ul class="wp-feats">
-            <li>Rövid, egyértelmű űrlap már az első képernyőn.</li>
-            <li>Áttekinthető szolgáltatáscsempék egyszerű ikonokkal.</li>
-            <li>Erős kontraszt és nagy gombok, amelyek mobilon is jól használhatók.</li>
-            <li>A munkaterület és a gyakori kérdések külön, könnyen elérhető szakaszban.</li>
-          </ul>
-          <h3>Kinek ajánljuk?</h3>
-          <p class="wp-for">Villanyszerelőknek, vízszerelőknek, festőknek, kertépítőknek és minden helyi szakembernek, akit gyakran telefonról keresnek.</p>
+          <p class="wp-intro">A Valenne éttermi mintája magyarul és angolul is elérhető. A vendégek megnyithatják az étlapot, és a foglalási asszisztenssel egyeztethetnek asztalfoglalásról.</p>
+          <a class="btn btn-ghost" href="valenne-weboldal/index.html" target="_blank" rel="noopener">A minta megnyitása (új lapon)</a>
         </template>
       </article>
 
-      <!-- Portfólió -->
+      <!-- Country Tanya Étterem -->
       <article class="work" data-reveal data-work="3">
         <button type="button" class="work-card" aria-haspopup="dialog" data-work-open>
-          <span class="work-media" style="--bg-tint:#F3F0EA">
+          <span class="work-media" style="--bg-tint:#EEE4D0">
             <span class="browser" aria-hidden="true">
-              <span class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">bodnarreka.minta</span></span>
-              <span class="shot" data-shot>
-                <span class="ms pf">
-                  <span class="pf-nav" style="display:flex"><span class="pf-name">Bodnár Réka<i>.</i></span><span class="pf-links"><span>Munkák</span><span>Rólam</span><span>Megrendelés</span></span><span class="pf-mail">Írj nekem →</span></span>
-                  <span class="pf-hero" style="display:grid">
-                    <span class="pf-title" style="display:block">Illusztrációk, amelyek <em>mesélnek.</em></span>
-                    <span class="pf-side" style="display:block"><b>Illusztrátor</b>Könyvborítók, csomagolások és szerkesztőségi rajzok – történetekkel és sok színnel.</span>
-                  </span>
-                  <span class="pf-grid" style="display:grid"><span class="pf-tile pf-t1"></span><span class="pf-tile pf-t2"></span><span class="pf-tile pf-t3"></span></span>
-                  <span class="pf-caps" style="display:grid"><span><b>Borító</b> · Őszi kert</span><span><b>Csomagolás</b> · Teaház</span><span><b>Plakát</b> · Városi napok</span></span>
-                </span>
+              <span class="browser-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">country-tanya.minta</span></span>
+              <span class="shot valenne-shot country-tanya-shot" data-shot>
+                <strong>COUNTRY TANYA</strong>
+                <small>Étterem</small>
               </span>
             </span>
             <span class="concept-tag">Bemutató koncepció</span>
           </span>
           <span class="work-meta">
             <span>
-              <span class="work-cat">Személyes portfólió</span>
-              <span class="work-title">Bodnár Réka – illusztráció</span>
-              <span class="work-desc">Nagy tipográfia, bátor színek és a munkákra fókuszáló galéria.</span>
+              <span class="work-cat">Étterem</span>
+              <span class="work-title">Country Tanya Étterem</span>
+              <span class="work-desc">Hagyományos magyar konyha, vidéki hangulat és asztalfoglalási lehetőség.</span>
             </span>
             <span class="work-open" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></span>
           </span>
           <span class="sr-only">– nagyobb előnézet megnyitása</span>
         </button>
         <template data-detail>
-          <p class="wp-intro">Játékos, személyes portfólió egy kitalált illusztrátornak. A munkák kerülnek a középpontba, a felület pedig csak annyit tesz hozzá, amennyi a bemutatásukhoz szükséges.</p>
-          <h3>Mire figyeltünk a tervezésnél?</h3>
-          <ul class="wp-feats">
-            <li>Galéria, ahol a munkák kapják a legtöbb helyet.</li>
-            <li>Karakteres főcím, amely azonnal érzékelteti a stílust.</li>
-            <li>Egyszerű megrendelési út: „Írj nekem” minden oldalon.</li>
-            <li>Rövid bemutatkozás, amely személyes, mégis szakmai.</li>
-          </ul>
-          <h3>Kinek ajánljuk?</h3>
-          <p class="wp-for">Grafikusoknak, fotósoknak, illusztrátoroknak, építészeknek és minden alkotónak, akinek a munkái beszélnek helyette.</p>
+          <p class="wp-intro">A Country Tanya budakalászi éttermének bemutatóoldala étlappal, fotógalériával és foglalási asszisztenssel.</p>
+          <a class="btn btn-ghost" href="country-tanya-weboldal/index.html" target="_blank" rel="noopener">A minta megnyitása (új lapon)</a>
         </template>
       </article>
     </div>

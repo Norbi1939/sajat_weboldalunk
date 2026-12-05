@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Impresszum — Country Tanya Étterem</title>
+<meta name="description" content="Country Tanya Étterem demo weboldal — impresszum.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+    .legal-page {
+        padding: calc(var(--header-height) + 48px) 0 80px;
+        min-height: 100vh;
+        background: var(--color-cream);
+    }
+    .legal-container {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+    .legal-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.92rem;
+        color: var(--color-terracotta-dark);
+        margin-bottom: 28px;
+    }
+    .legal-container h1 {
+        font-family: var(--font-display);
+        font-size: clamp(1.9rem, 4vw, 2.6rem);
+        color: var(--color-forest);
+        margin-bottom: 10px;
+    }
+    .legal-updated {
+        font-size: 0.86rem;
+        color: var(--color-text-soft);
+        margin-bottom: 32px;
+    }
+    .legal-demo-notice {
+        font-size: 0.9rem;
+        color: var(--color-terracotta-dark);
+        background: rgba(181, 87, 60, 0.08);
+        border-left: 3px solid var(--color-terracotta);
+        padding: 14px 18px;
+        border-radius: var(--radius-sm);
+        margin-bottom: 36px;
+        line-height: 1.6;
+    }
+    .legal-container h2 {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        color: var(--color-forest);
+        margin: 36px 0 12px;
+    }
+    .legal-container p,
+    .legal-container li {
+        color: var(--color-text);
+        line-height: 1.7;
+        font-size: 0.98rem;
+    }
+    .legal-pending-note {
+        font-size: 0.9rem;
+        color: var(--color-text-soft);
+        font-style: italic;
+        margin-top: 8px;
+    }
+    .legal-container a {
+        color: var(--color-terracotta-dark);
+        text-decoration: underline;
+    }
+    .legal-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+    .legal-top-row .legal-back {
+        margin-bottom: 0;
+    }
+    .legal-lang-switch {
+        font-size: 0.86rem;
+        color: var(--color-terracotta-dark);
+        text-decoration: underline;
+    }
+    .impressum-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0 24px;
+        font-size: 0.96rem;
+    }
+    .impressum-table th,
+    .impressum-table td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--color-border);
+        vertical-align: top;
+    }
+    .impressum-table th {
+        width: 42%;
+        color: var(--color-forest);
+        font-family: var(--font-body);
+        font-weight: 600;
+    }
+</style>
+</head>
+<body>
+
+<header class="site-header solid" id="siteHeader">
+    <div class="container">
+        <a href="index.html" class="brand">
+            <span class="brand-mark" aria-hidden="true">CT</span>
+            <span>Country Tanya</span>
+        </a>
+    </div>
+</header>
+
+<main class="legal-page">
+    <div class="legal-container">
+        <div class="legal-top-row">
+            <a class="legal-back" href="index.html">&larr; Vissza a főoldalra</a>
+            <a class="legal-lang-switch" href="impressum-en.html">🇬🇧 English version</a>
+        </div>
+
+        <h1>Impresszum</h1>
+        <p class="legal-updated">Utolsó frissítés: 2026. szeptember</p>
+
+        <p class="legal-demo-notice">
+            ⚠️ <strong>Ez egy DEMO weboldal</strong>, nem a Country Tanya Étterem hivatalos
+            oldala. Az alábbi adatok kizárólag a nyilvánosan ellenőrizhető, publikus
+            elérhetőségi információt tartalmazzák. <strong>A végleges közzététel előtt az
+            üzemeltető hivatalos cégadataival és a jogszabály (2001. évi CVIII. törvény)
+            által előírt kötelező elemekkel kiegészítendő.</strong>
+        </p>
+
+        <!-- TODO (élesítés előtt kötelezően pótlandó, 2001. évi CVIII. tv. szerint):
+             - a szolgáltató hivatalos cégneve (a "Country Tanya Étterem" itt kizárólag
+               kereskedelmi/étteremnévként szerepel, NEM igazolt hivatalos cégnévként)
+             - cégjegyzékszám / egyéni vállalkozói nyilvántartási szám
+             - adószám
+             - nyilvántartó cégbíróság vagy egyéb nyilvántartó hatóság
+             - a tevékenység szerint illetékes felügyeleti (szak)hatóság
+             - a szolgáltató képviselőjének neve -->
+        <h2>Elérhetőségi adatok</h2>
+        <table class="impressum-table">
+            <tr><th>Név / kereskedelmi megnevezés</th><td>Country Tanya Étterem</td></tr>
+            <tr><th>Cím</th><td>2011 Budakalász, József Attila utca 2.</td></tr>
+            <tr><th>Telefon</th><td>+36 26 341 746</td></tr>
+            <tr><th>E-mail</th><td>country@citromail.hu</td></tr>
+        </table>
+        <p class="legal-pending-note">
+            A fenti "Country Tanya Étterem" megnevezés az étterem kereskedelmi neve, nem
+            igazolt hivatalos cégnév. A jogszabály által kötelezően előírt üzemeltetői
+            cégadatok (cégjegyzékszám, adószám, nyilvántartó hatóság) a végleges közzététel
+            előtt az üzemeltetőtől bekérendők és pótlandók.
+        </p>
+
+        <!-- TODO: ez a szakasz KIZÁRÓLAG a jelenlegi DEMO weboldal technikai hosting-jára
+             vonatkozik. Nem állítja és nem bizonyítja, hogy ez lenne a Country Tanya
+             Étterem valódi, hivatalos weboldalának tárhelyszolgáltatója — ha a valódi
+             oldal más szolgáltatónál üzemel, ezt a szakaszt aszerint kell átírni vagy
+             törölni élesítés előtt. -->
+        <h2>Ennek a demo weboldalnak a technikai üzemeltetése</h2>
+        <p>
+            Ez a demo weboldal jelenleg a Cloudflare Pages szolgáltatáson fut. Ez a demo
+            projekt tényleges, technikai hosting-adata — <strong>nem jelenti azt, hogy ez
+            lenne a Country Tanya Étterem valódi, hivatalos weboldalának
+            tárhelyszolgáltatója</strong>. Éles, valós üzemeltetésre való átálláskor ezt a
+            szakaszt a ténylegesen használt szolgáltatóra kell cserélni.
+        </p>
+
+        <h2>A weboldal tartalmáról</h2>
+        <p>
+            A weboldalon szereplő bemutatkozó szöveg, étlap-tételek, árak és galéria egy
+            része demonstrációs célú, minta-tartalom, nem feltétlenül a Country Tanya
+            Étterem tényleges, aktuális kínálata. A cím, telefonszám, e-mail cím és
+            nyitvatartás a nyilvánosan elérhető, ellenőrzött adatok alapján szerepel.
+        </p>
+
+        <h2>Jogi nyilatkozat</h2>
+        <p>
+            Ez az oldal egy AI-alapú asztalfoglalási rendszer bemutatására készült demo
+            projekt része. Az itt közölt információk nem minősülnek a Country Tanya
+            Étterem hivatalos, jogilag ellenőrzött nyilatkozatának.
+        </p>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-bottom">
+        <span>&copy; <span id="year"></span> Country Tanya Étterem. Ez egy demó weboldal.</span>
+        <div class="footer-legal">
+            <a href="privacy.html">Adatkezelési tájékoztató</a>
+            <a href="impressum.html">Impresszum</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

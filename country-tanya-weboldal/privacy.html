@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Adatkezelési tájékoztató — Country Tanya Étterem</title>
+<meta name="description" content="Country Tanya Étterem demo weboldal — adatkezelési tájékoztató.">
+<meta name="robots" content="noindex, follow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+    .legal-page {
+        padding: calc(var(--header-height) + 48px) 0 80px;
+        min-height: 100vh;
+        background: var(--color-cream);
+    }
+    .legal-container {
+        max-width: 780px;
+        margin: 0 auto;
+        padding: 0 24px;
+    }
+    .legal-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.92rem;
+        color: var(--color-terracotta-dark);
+        margin-bottom: 28px;
+    }
+    .legal-container h1 {
+        font-family: var(--font-display);
+        font-size: clamp(1.9rem, 4vw, 2.6rem);
+        color: var(--color-forest);
+        margin-bottom: 10px;
+    }
+    .legal-updated {
+        font-size: 0.86rem;
+        color: var(--color-text-soft);
+        margin-bottom: 32px;
+    }
+    .legal-demo-notice {
+        font-size: 0.9rem;
+        color: var(--color-terracotta-dark);
+        background: rgba(181, 87, 60, 0.08);
+        border-left: 3px solid var(--color-terracotta);
+        padding: 14px 18px;
+        border-radius: var(--radius-sm);
+        margin-bottom: 36px;
+        line-height: 1.6;
+    }
+    .legal-container h2 {
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        color: var(--color-forest);
+        margin: 36px 0 12px;
+    }
+    .legal-container p,
+    .legal-container li {
+        color: var(--color-text);
+        line-height: 1.7;
+        font-size: 0.98rem;
+    }
+    .legal-container ul {
+        margin: 8px 0 8px 20px;
+    }
+    .legal-container li {
+        margin-bottom: 6px;
+    }
+    .legal-pending-note {
+        font-size: 0.9rem;
+        color: var(--color-text-soft);
+        font-style: italic;
+        margin-top: 8px;
+    }
+    .legal-container a {
+        color: var(--color-terracotta-dark);
+        text-decoration: underline;
+    }
+    .legal-top-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+    .legal-top-row .legal-back {
+        margin-bottom: 0;
+    }
+    .legal-lang-switch {
+        font-size: 0.86rem;
+        color: var(--color-terracotta-dark);
+        text-decoration: underline;
+    }
+    .legal-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0 20px;
+        font-size: 0.94rem;
+    }
+    .legal-table th,
+    .legal-table td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--color-border);
+        vertical-align: top;
+    }
+    .legal-table th {
+        color: var(--color-forest);
+        font-family: var(--font-body);
+        font-weight: 600;
+    }
+</style>
+</head>
+<body>
+
+<header class="site-header solid" id="siteHeader">
+    <div class="container">
+        <a href="index.html" class="brand">
+            <span class="brand-mark" aria-hidden="true">CT</span>
+            <span>Country Tanya</span>
+        </a>
+    </div>
+</header>
+
+<main class="legal-page">
+    <div class="legal-container">
+        <div class="legal-top-row">
+            <a class="legal-back" href="index.html">&larr; Vissza a főoldalra</a>
+            <a class="legal-lang-switch" href="privacy-en.html">🇬🇧 English version</a>
+        </div>
+
+        <h1>Adatkezelési tájékoztató</h1>
+        <p class="legal-updated">Utolsó frissítés: 2026. szeptember</p>
+
+        <p class="legal-demo-notice">
+            ⚠️ <strong>Ez egy DEMO weboldal</strong>, nem a Country Tanya Étterem hivatalos
+            oldala. Ez a tájékoztató a demo AI-asztalfoglalási funkció bemutatására készült.
+            <strong>Nem minősül jogilag felülvizsgált, végleges adatkezelési
+            tájékoztatónak</strong> — a végleges közzététel előtt az üzemeltető hivatalos
+            cégadataival és jogi felülvizsgálattal kiegészítendő.
+        </p>
+
+        <!-- TODO (élesítés előtt pótlandó):
+             - a hivatalos üzemeltető/adatkezelő cégneve
+             - cégjegyzékszám, adószám
+             - képviselő / adatvédelmi kapcsolattartó neve
+             Lásd az "Elérhetőség" szakasz megjegyzését. -->
+        <h2>1. Elérhetőség</h2>
+        <p>
+            Country Tanya Étterem (kereskedelmi név)<br>
+            Cím: 2011 Budakalász, József Attila utca 2.<br>
+            Telefon: +36 26 341 746<br>
+            E-mail: country@citromail.hu
+        </p>
+        <p class="legal-pending-note">
+            A fenti adatok az étterem nyilvánosan elérhető kapcsolattartási adatai. A
+            hivatalos üzemeltető/adatkezelő cégneve és cégjogi adatai a végleges közzététel
+            előtt pótlandók.
+        </p>
+
+        <h2>2. Milyen adatokat kezelünk</h2>
+        <p>Az AI asztalfoglalási asszisztens használata során, kizárólag a vendég önkéntes megadása alapján:</p>
+        <ul>
+            <li>név</li>
+            <li>e-mail cím</li>
+            <li>telefonszám</li>
+            <li>a foglalás dátuma, időpontja, létszáma</li>
+            <li>esetleges különleges kérés szövege (pl. allergia, ünnepi alkalom)</li>
+            <li>a beszélgetés szövege (a foglalás/módosítás/lemondás lebonyolításához szükséges mértékben)</li>
+        </ul>
+        <p>
+            A böngésző emellett a munkamenet azonosítására egy <strong>session azonosítót</strong>
+            és a folyamatban lévő beszélgetés előzményét a böngésző saját, munkamenet-szintű
+            tárolójában (<code>sessionStorage</code>) őrzi meg — ez a lap bezárásával/böngésző
+            újraindításával törlődik, és <strong>nem hosszú távú cookie</strong>.
+        </p>
+
+        <h2>3. Az adatkezelés célja és jogalapja</h2>
+        <p>
+            A rendszer az itt megadott adatokat az asztalfoglalás, módosítás vagy lemondás
+            lebonyolítására és visszaigazolására használja fel — jellegében a GDPR 6. cikk
+            (1) bekezdés b) pontja szerinti, szerződés teljesítéséhez/megkötéséhez szükséges
+            adatkezelésnek felel meg. A pontos jogalap-megjelölést a tényleges üzemeltető
+            adatkezelőnek kell megerősítenie.
+        </p>
+
+        <!-- TODO: a 90 napos anonimizálás a jelenlegi rendszerkonfiguráció tényleges,
+             ellenőrzött viselkedése (napi ütemezésű automatizált feladat). Élesítés előtt
+             ellenőrizendő, hogy ez a megőrzési idő megfelel-e az üzemeltető végleges
+             adatvédelmi szabályzatának. -->
+        <h2>4. Adatmegőrzési idő</h2>
+        <p>
+            A rendszer jelenlegi, ellenőrzött konfigurációja szerint a foglalási adatokat
+            (név, e-mail, telefonszám, különleges kérés) a foglalás időpontjától számított
+            <strong>legfeljebb 90 napig</strong> tárolja, ezt követően egy automatizált,
+            naponta lefutó folyamat <strong>anonimizálja</strong> (a nevet és a különleges
+            kérést törli, az e-mail és telefonszám mezőt üresre állítja, a foglalási kódot
+            visszakövethetetlenné teszi).
+        </p>
+
+        <!-- TODO (élesítés előtt pótlandó/ellenőrizendő):
+             - az egyes technikai szolgáltatókkal (OpenRouter, Supabase, Gmail/Google,
+               Cloudflare) fennálló GDPR 28. cikk szerinti adatfeldolgozói szerződések (DPA)
+               megléte és tartalma
+             - az esetleges harmadik országbeli adattovábbítás jogalapja (pl. SCC)
+             - a fenti szolgáltatók pontos, szerződés szerinti adatvédelmi szerepköre
+             Ezek egyike sem került itt jogi ténymegállapításként kijelentésre — csak azt
+             közöljük, hogy a szolgáltatás technikailag igénybe veszi őket. -->
+        <h2>5. A rendszer működésében részt vevő technikai szolgáltatások</h2>
+        <p>
+            A foglalási rendszer működése technikailag az alábbi külső szolgáltatásokat
+            veszi igénybe:
+        </p>
+        <table class="legal-table">
+            <tr><th>Szolgáltatás</th><th>Szerep a rendszerben</th></tr>
+            <tr><td>n8n (workflow-automatizálás) + AI nyelvi modell szolgáltató (OpenRouter)</td><td>A vendég üzenetének feldolgozása a foglalási folyamat során</td></tr>
+            <tr><td>Adatbázis-szolgáltató (Supabase / PostgreSQL)</td><td>A foglalási adatok tárolása</td></tr>
+            <tr><td>Gmail (Google)</td><td>Foglalás-visszaigazoló e-mailek technikai kiküldése</td></tr>
+            <tr><td>Google Maps</td><td>Az étterem helyének megjelenítése beágyazott térképen</td></tr>
+        </table>
+        <p class="legal-pending-note">
+            A felsorolás kizárólag azt jelzi, hogy ezek a szolgáltatások ténylegesen részt
+            vesznek a rendszer működésében — nem minősíti jogi értelemben a szerepüket
+            (pl. adatfeldolgozói vagy közös adatkezelői státusz), és nem állít adattovábbítási
+            jogalapot vagy szerződéses (DPA) tényt. Ezeket a végleges adatvédelmi szerepköröket
+            élesítés előtt jogi felülvizsgálattal kell tisztázni.
+        </p>
+
+        <h2>6. Sütik (cookie-k)</h2>
+        <p>
+            A weboldal a vizsgálat idején <strong>nem használt</strong> reklám-, statisztikai
+            vagy követő cookie-kat, sem harmadik féltől származó analitikai szkriptet — kizárólag
+            a fent leírt, munkamenet-szintű böngésző-tárolást (<code>sessionStorage</code>).
+        </p>
+
+        <h2>7. Az Ön jogai</h2>
+        <p>A GDPR alapján Önt megilleti:</p>
+        <ul>
+            <li>a hozzáférés joga a kezelt adataihoz,</li>
+            <li>a helyesbítés joga,</li>
+            <li>a törlés joga ("elfeledtetéshez való jog"),</li>
+            <li>az adatkezelés korlátozásának joga,</li>
+            <li>a tiltakozás joga,</li>
+            <li>az adathordozhatóság joga.</li>
+        </ul>
+        <p>
+            Ezekkel kapcsolatos kéréseit a fenti elérhetőségeken jelezheti.
+        </p>
+
+        <h2>8. Panasz benyújtása</h2>
+        <p>
+            Amennyiben úgy ítéli meg, hogy adatkezelése jogsértő, panasszal fordulhat a
+            Nemzeti Adatvédelmi és Információszabadság Hatósághoz (NAIH):<br>
+            Cím: 1055 Budapest, Falk Miksa utca 9–11.<br>
+            Postacím: 1363 Budapest, Pf. 9.<br>
+            Telefon: +36 1 391 1400<br>
+            E-mail: <a href="mailto:ugyfelszolgalat@naih.hu">ugyfelszolgalat@naih.hu</a><br>
+            Weboldal: <a href="https://naih.hu" target="_blank" rel="noopener noreferrer">naih.hu</a>
+        </p>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-bottom">
+        <span>&copy; <span id="year"></span> Country Tanya Étterem. Ez egy demó weboldal.</span>
+        <div class="footer-legal">
+            <a href="privacy.html">Adatkezelési tájékoztató</a>
+            <a href="impressum.html">Impresszum</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

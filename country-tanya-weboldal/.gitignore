@@ -1,0 +1,19 @@
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local env / secrets — nincs jelenleg ilyen a projektben,
+# de védelemből: soha nem szabad ilyet commitolni
+.env
+.env.*
+*.pem
+*.key
+
+# Ha valaha node/build eszköz kerülne be
+node_modules/
+dist/
