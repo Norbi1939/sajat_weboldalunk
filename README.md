@@ -1,1 +1,0 @@
-# sajat_weboldalunk

@@ -1,7 +1,22 @@
 <!DOCTYPE html>
-<html lang="hu">
+<html lang="hu" class="splash-on">
 <head>
 <meta charset="utf-8">
+<script>
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  window.scrollTo(0, 0);
+  window.addEventListener('load', function(){ window.scrollTo(0, 0); });
+  window.addEventListener('pageshow', function(e){ if (e.persisted) location.reload(); });
+  document.documentElement.classList.add('js');
+  document.addEventListener('DOMContentLoaded', function(){
+    if (!window.__sdReady) {
+      document.documentElement.classList.remove('splash-on');
+      document.documentElement.classList.add('reveal-all');
+    }
+  });
+</script>
+<noscript><style>html.splash-on .splash{display:none}</style></noscript>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SANDIGITAL-NETWORK KFT. – Weboldalkészítés vállalkozásoknak</title>
 <meta name="description" content="Egyedi, modern és mobilbarát weboldalakat készítünk vállalkozásoknak: bemutatkozó oldalak, landing oldalak, honlapmegújítás és kapcsolati űrlapok.">
@@ -10,15 +25,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
-<script>
-  /* A JS-függő kezdőállapotok csak akkor élnek, ha a szkript fut; hiba esetén 2,5 mp után minden tartalom megjelenik. */
-  document.documentElement.classList.add('js');
-  (function(d){ var seen = false; try { seen = !!sessionStorage.getItem('sdIntro'); } catch (e) {}
-    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    d.classList.add(seen || rm ? 'no-splash' : 'splash-on'); })(document.documentElement);
-  setTimeout(function(){ if(!window.__sdReady){ document.documentElement.classList.add('reveal-all'); } }, 2500);
-  /* (ha a fő szkript lefutott, a nyitóképet az kezeli) */
-</script>
 <style>
 /* =========================================================
    1. Alapok és tokenek
@@ -286,7 +292,7 @@ html.intro-done .hero-lines path{transition:none}
 
 /* Nyitókép: hullámok és a cégnév tipográfiával, majd a lap felfelé lecsúszik a nyitórészről */
 .splash{display:none}
-html.js.splash-on .splash,html.js .splash.is-leave{position:fixed;inset:0;z-index:300;display:grid;place-items:center;cursor:pointer}
+html.splash-on .splash,html .splash.is-leave{position:fixed;inset:0;z-index:300;display:grid;place-items:center}
 .splash::before{content:"";position:absolute;inset:0;background:#fff}
 html.reveal-all .splash{display:none !important}
 /* amíg a nyitókép látszik, a mögötte lévő nyitóoldal animáció nélkül, rögtön a végállapotba kerül */
@@ -786,6 +792,23 @@ html.js .draw.is-drawn path,html.reveal-all .draw path{stroke-dashoffset:0;trans
 .foot-nav a{color:#fff;font-weight:600}
 .foot-contact p{font-size:.97rem}
 .foot-contact .btn{margin-top:18px}
+.foot-card{
+  display:grid;gap:12px;margin-top:18px;padding:16px;border:1px solid rgba(255,255,255,.16);
+  border-radius:18px;background:rgba(255,255,255,.06);font-style:normal;
+}
+.foot-card > div{display:flex;align-items:flex-start;gap:12px}
+.foot-card svg{flex:none;width:21px;height:21px;margin-top:3px;fill:none;stroke:#FF8A8F;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.foot-card,.foot-data{font-size:.96rem;font-weight:700;color:#fff;overflow-wrap:anywhere}
+.foot-card small,.foot-data dt{display:block;color:#C5C2E2;font-size:.86rem;font-weight:500;margin-bottom:3px}
+.foot-legal{margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,.14);scroll-margin-top:100px}
+.foot-legal h3{font:700 1.25rem/1.3 var(--f-display);color:#fff;margin-bottom:18px}
+.foot-data{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0}
+.foot-data dd{margin:0}
+.foot-data .ulink,.foot-card .ulink{padding-block:0;max-width:100%}
+.foot-services{margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.foot-services dd{color:#FFAAAE}
+@media(max-width:999px){.foot-data{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:559px){.foot-data{grid-template-columns:1fr;gap:16px}}
 .foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:.88rem;color:rgba(255,255,255,.62)}
 .foot-bottom a{color:#fff;font-weight:600}
 @media (max-width:899px){ .foot-top{grid-template-columns:1fr 1fr} .foot-brand{grid-column:1 / -1} }
@@ -14037,14 +14060,43 @@ html, body {
           <li><a class="ulink" href="#egyuttmukodes" data-scroll>Együttműködés</a></li>
           <li><a class="ulink" href="#rolunk" data-scroll>Rólunk</a></li>
           <li><a class="ulink" href="#gyik" data-scroll>Gyakori kérdések</a></li>
+          <li><a class="ulink" href="#impresszum" data-scroll>Impresszum</a></li>
         </ul>
       </nav>
       <div class="foot-contact">
         <h2>Kapcsolatfelvétel</h2>
         <p>Írd meg röviden, milyen weboldalt szeretnél, és mi felvesszük veled a kapcsolatot az egyeztetéshez.</p>
+        <address class="foot-card" data-reveal>
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+            <span><small>E-mail</small><a class="ulink" href="mailto:info@sandigital.hu">info@sandigital.hu</a></span>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span><small>Székhely</small>2013 Pomáz, Álmos utca 6.</span>
+          </div>
+        </address>
         <button type="button" class="btn btn-light btn-sm" data-quote>Ajánlatot kérek<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       </div>
     </div>
+    <section class="foot-legal" id="impresszum" aria-labelledby="impresszum-title" tabindex="-1">
+      <h2 id="impresszum-title">Impresszum</h2>
+      <h3>Cégadatok</h3>
+      <dl class="foot-data">
+        <div><dt>Adószám</dt><dd>27052945-2-13</dd></div>
+        <div><dt>Közösségi adószám</dt><dd>HU27052945</dd></div>
+        <div><dt>Cégjegyzékszám</dt><dd>13-09-201494</dd></div>
+        <div><dt>Képviselő</dt><dd>Sánta János</dd></div>
+        <div><dt>E-mail</dt><dd><a class="ulink" href="mailto:info@sandigital.hu">info@sandigital.hu</a></dd></div>
+        <div><dt>Weboldal</dt><dd><a class="ulink" href="https://sandigital.hu/">sandigital.hu</a></dd></div>
+        <div><dt>Székhely</dt><dd>2013 Pomáz, Álmos utca 6.</dd></div>
+        <div><dt>Nyilvántartó cégbíróság</dt><dd>Budapest Környéki Törvényszék Cégbírósága</dd></div>
+      </dl>
+      <dl class="foot-data foot-services">
+        <div><dt>Tárhelyszolgáltató</dt><dd>[kitöltendő]</dd></div>
+        <div><dt>Domain regisztrátor</dt><dd>[kitöltendő]</dd></div>
+      </dl>
+    </section>
     <div class="foot-bottom">
       <p>© <span data-year>2026</span> SANDIGITAL-NETWORK KFT. · Az oldalon látható munkák bemutató koncepciók.</p>
       <a class="ulink" href="#top" data-scroll>Vissza a tetejére ↑</a>
@@ -14307,49 +14359,44 @@ html, body {
   }
   var fontsReady = (document.fonts && document.fonts.ready) ? Promise.race([document.fonts.ready, new Promise(function(r){ setTimeout(r, 650); })]) : Promise.resolve();
 
-  /* ---------- Nyitókép: a cégnév hangsúlyos belépője, munkamenetenként egyszer ---------- */
-  // Menete: piros söprés → megjelenik a név → a név átvált a logóra → a logó berepül a fejléc logójának helyére.
-  // A fejlécbe pontosan ugyanaz a logókép érkezik, ami ott van, így a landolásnál nincs csere, nincs ugrás.
-  var startIntro = function(){ try { measureWaves(); } catch (e) {} runIntro(); };
   var splash = $('#splash');
-  var splashOn = !!(splash && doc.classList.contains('splash-on'));
-  if (splashOn) {
-    // Menete: hullámok + piros söprés → megjelenik a cégnév → a név elhalványul →
-    // a fehér lap felfelé lecsúszik, közben indul a nyitórész saját belépő animációja.
-    lockScroll(true);
-    var stage = 0, timers = [];
-    var later = function(fn, ms){ timers.push(setTimeout(fn, ms)); };
-    var cleanup = function(){
-      if (stage === 9) return; stage = 9;
-      timers.forEach(clearTimeout);
-      if (splash.parentNode) splash.parentNode.removeChild(splash);
-      lockScroll(false);
-    };
-    var lift = function(){
-      if (stage >= 2) return; stage = 2;
-      try { sessionStorage.setItem('sdIntro', '1'); } catch (e) {}
-      splash.classList.add('is-leave');
-      later(function(){
-        doc.classList.remove('splash-on');
-        startIntro();
-        splash.classList.add('is-out');
-        later(cleanup, 900);
-      }, 180);
-    };
-    fontsReady.then(function(){
-      requestAnimationFrame(function(){ requestAnimationFrame(function(){
-        if (stage) return;
-        stage = 1;
-        splash.classList.add('is-run');
-        later(lift, 1450);
-      }); });
-    });
-    splash.addEventListener('click', lift);
-    window.addEventListener('keydown', lift, { once: true });
-  } else {
-    if (splash) splash.parentNode.removeChild(splash);
-    fontsReady.then(startIntro, startIntro);
+  lockScroll(true);
+  var pageLoaded = new Promise(function(resolve){
+    if (document.readyState === 'complete') resolve();
+    else window.addEventListener('load', resolve, { once: true });
+  });
+
+  function waitForSplash(){
+    if (!splash.getAnimations) return new Promise(function(resolve){ setTimeout(resolve, RM ? 0 : 1450); });
+    return Promise.allSettled(splash.getAnimations({ subtree: true }).map(function(animation){
+      return animation.finished;
+    }));
   }
+
+  var introPlayed = fontsReady.then(function(){
+    return new Promise(function(resolve){
+      requestAnimationFrame(function(){
+        requestAnimationFrame(function(){
+          splash.classList.add('is-run');
+          resolve(waitForSplash());
+        });
+      });
+    });
+  });
+
+  Promise.all([pageLoaded, introPlayed]).then(function(){
+    splash.classList.add('is-leave');
+    setTimeout(function(){
+      doc.classList.remove('splash-on');
+      try { measureWaves(); } catch (e) {}
+      runIntro();
+      splash.classList.add('is-out');
+      waitForSplash().then(function(){
+        splash.remove();
+        lockScroll(false);
+      });
+    }, RM ? 0 : 180);
+  });
 
   /* ---------- Görgetéses belépések ---------- */
   if ('IntersectionObserver' in window) {
