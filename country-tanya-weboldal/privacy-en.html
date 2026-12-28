@@ -1,280 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Privacy Notice — Country Tanya Restaurant</title>
-<meta name="description" content="Country Tanya Restaurant demo website — privacy notice.">
-<meta name="robots" content="noindex, follow">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="css/styles.css">
-<style>
-    .legal-page {
-        padding: calc(var(--header-height) + 48px) 0 80px;
-        min-height: 100vh;
-        background: var(--color-cream);
-    }
-    .legal-container {
-        max-width: 780px;
-        margin: 0 auto;
-        padding: 0 24px;
-    }
-    .legal-back {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 0.92rem;
-        color: var(--color-terracotta-dark);
-        margin-bottom: 28px;
-    }
-    .legal-container h1 {
-        font-family: var(--font-display);
-        font-size: clamp(1.9rem, 4vw, 2.6rem);
-        color: var(--color-forest);
-        margin-bottom: 10px;
-    }
-    .legal-updated {
-        font-size: 0.86rem;
-        color: var(--color-text-soft);
-        margin-bottom: 32px;
-    }
-    .legal-demo-notice {
-        font-size: 0.9rem;
-        color: var(--color-terracotta-dark);
-        background: rgba(181, 87, 60, 0.08);
-        border-left: 3px solid var(--color-terracotta);
-        padding: 14px 18px;
-        border-radius: var(--radius-sm);
-        margin-bottom: 36px;
-        line-height: 1.6;
-    }
-    .legal-container h2 {
-        font-family: var(--font-display);
-        font-size: 1.25rem;
-        color: var(--color-forest);
-        margin: 36px 0 12px;
-    }
-    .legal-container p,
-    .legal-container li {
-        color: var(--color-text);
-        line-height: 1.7;
-        font-size: 0.98rem;
-    }
-    .legal-container ul {
-        margin: 8px 0 8px 20px;
-    }
-    .legal-container li {
-        margin-bottom: 6px;
-    }
-    .legal-pending-note {
-        font-size: 0.9rem;
-        color: var(--color-text-soft);
-        font-style: italic;
-        margin-top: 8px;
-    }
-    .legal-container a {
-        color: var(--color-terracotta-dark);
-        text-decoration: underline;
-    }
-    .legal-top-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-bottom: 28px;
-    }
-    .legal-top-row .legal-back {
-        margin-bottom: 0;
-    }
-    .legal-lang-switch {
-        font-size: 0.86rem;
-        color: var(--color-terracotta-dark);
-        text-decoration: underline;
-    }
-    .legal-table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 12px 0 20px;
-        font-size: 0.94rem;
-    }
-    .legal-table th,
-    .legal-table td {
-        text-align: left;
-        padding: 10px 12px;
-        border-bottom: 1px solid var(--color-border);
-        vertical-align: top;
-    }
-    .legal-table th {
-        color: var(--color-forest);
-        font-family: var(--font-body);
-        font-weight: 600;
-    }
-</style>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
+<meta http-equiv="refresh" content="0; url=privacy.html?lang=en">
+<link rel="icon" href="favicon.svg">
+<title data-hu="Adatkezelési tájékoztató · Lasszó Ranch demó" data-en="Privacy notice · Lasszó Ranch demo">Privacy notice · Lasszó Ranch demo</title>
+<meta name="description" content="How the demo booking form, chat and browser storage work." data-hu="A demófoglalás, a chat és a helyi böngészőtárhely működése." data-en="How the demo booking form, chat and browser storage work.">
+<meta property="og:title" content="Privacy notice · Lasszó Ranch demo">
+<meta property="og:description" content="How the demo booking form, chat and browser storage work.">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image:alt" content="Lasszó Ranch – set dining tables">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="ranch.css">
+<link rel="stylesheet" href="css/texas-ranch.css">
+<link rel="stylesheet" href="css/demo.css">
 </head>
 <body>
-
+<aside id="demoBar">
+    <div class="demo-bar-copy">
+        <p>Demo – bookings are stored only in this browser. No real reservation is made.</p>
+        <a class="demo-home-link" href="https://sandigital.hu/">← Back to main site</a>
+    </div>
+    <button id="dismissDemo" type="button" aria-label="Dismiss demo notice">×</button>
+</aside>
 <header class="site-header solid" id="siteHeader">
     <div class="container">
-        <a href="index.html" class="brand">
-            <span class="brand-mark" aria-hidden="true">CT</span>
-            <span>Country Tanya</span>
-        </a>
+        <a href="privacy.html?lang=en" class="brand"><span class="brand-mark" aria-hidden="true">LR</span><span>Lasszó Ranch</span></a>
     </div>
 </header>
-
-<main class="legal-page">
-    <div class="legal-container">
-        <div class="legal-top-row">
-            <a class="legal-back" href="index.html">&larr; Back to homepage</a>
-            <a class="legal-lang-switch" href="privacy.html">🇭🇺 Magyar verzió</a>
-        </div>
-
-        <h1>Privacy Notice</h1>
-        <p class="legal-updated">Last updated: September 2026</p>
-
-        <p class="legal-demo-notice">
-            ⚠️ <strong>This is a DEMO website</strong>, not the official website of Country
-            Tanya Restaurant. This notice was created to showcase the demo AI table
-            booking feature. <strong>It does not constitute a legally reviewed, final
-            privacy notice</strong> — before final publication it must be supplemented
-            with the operator's official company data and a legal review.
-        </p>
-
-        <!-- TODO (must be supplied before going live):
-             - the official operator/data controller company name
-             - company registration number, tax number
-             - the name of the representative / data protection contact person
-             See the note under "Contact" below. -->
-        <h2>1. Contact</h2>
-        <p>
-            Country Tanya Étterem (trade name)<br>
-            Address: 2011 Budakalász, József Attila utca 2.<br>
-            Phone: +36 26 341 746<br>
-            Email: country@citromail.hu
-        </p>
-        <p class="legal-pending-note">
-            The details above are the restaurant's publicly available contact
-            information. The official operator's/data controller's company name and
-            company-law data must be added before final publication.
-        </p>
-
-        <h2>2. What data we process</h2>
-        <p>When using the AI table booking assistant, based solely on the guest's voluntary input:</p>
-        <ul>
-            <li>name</li>
-            <li>email address</li>
-            <li>phone number</li>
-            <li>the date, time and party size of the booking</li>
-            <li>any special request text (e.g. allergy, special occasion)</li>
-            <li>the text of the conversation (to the extent necessary to carry out the booking/modification/cancellation)</li>
-        </ul>
-        <p>
-            The browser also stores a <strong>session identifier</strong> and the
-            ongoing conversation history in the browser's own, session-level storage
-            (<code>sessionStorage</code>) to identify the session — this is deleted when
-            the tab is closed or the browser is restarted, and is <strong>not a
-            long-term cookie</strong>.
-        </p>
-
-        <h2>3. Purpose and legal basis of the processing</h2>
-        <p>
-            The system uses the data provided here to carry out and confirm the table
-            booking, modification or cancellation — in nature, this corresponds to
-            processing necessary for the performance of a contract under GDPR Article
-            6(1)(b). The exact legal basis must be confirmed by the actual operating
-            data controller.
-        </p>
-
-        <!-- TODO: the 90-day anonymization is the current, verified behavior of the
-             current system configuration (a daily scheduled automated task). Before
-             going live it must be verified that this retention period matches the
-             operator's final privacy policy. -->
-        <h2>4. Data retention period</h2>
-        <p>
-            Under the system's current, verified configuration, booking data (name,
-            email, phone number, special request) is stored for a <strong>maximum of 90
-            days</strong> from the date of the booking, after which a daily automated
-            process <strong>anonymizes</strong> it (the name and special request are
-            deleted, the email and phone number fields are cleared, and the booking code
-            is made untraceable).
-        </p>
-
-        <!-- TODO (must be supplied/verified before going live):
-             - the existence and content of GDPR Article 28 data processing agreements
-               (DPAs) with the individual technical providers (OpenRouter, Supabase,
-               Gmail/Google, Cloudflare)
-             - the legal basis for any transfer of data to a third country (e.g. SCCs)
-             - the exact, contractual data protection role of the above providers
-             None of these are stated here as a legal determination — we are only
-             disclosing that the service technically makes use of them. -->
-        <h2>5. Technical services involved in operating the system</h2>
-        <p>
-            The booking system technically relies on the following external services:
-        </p>
-        <table class="legal-table">
-            <tr><th>Service</th><th>Role in the system</th></tr>
-            <tr><td>n8n (workflow automation) + AI language model provider (OpenRouter)</td><td>Processing the guest's message during the booking flow</td></tr>
-            <tr><td>Database provider (Supabase / PostgreSQL)</td><td>Storing booking data</td></tr>
-            <tr><td>Gmail (Google)</td><td>Technical sending of booking confirmation emails</td></tr>
-            <tr><td>Google Maps</td><td>Displaying the restaurant's location on an embedded map</td></tr>
-        </table>
-        <p class="legal-pending-note">
-            This list only indicates that these services are actually involved in
-            operating the system — it does not legally classify their role (e.g. data
-            processor or joint controller status), and it does not assert a legal basis
-            for data transfer or the existence of a contract (DPA). These final data
-            protection roles must be clarified through legal review before going live.
-        </p>
-
-        <h2>6. Cookies</h2>
-        <p>
-            At the time of review, the website did <strong>not</strong> use advertising,
-            statistical or tracking cookies, nor any third-party analytics script —
-            only the session-level browser storage described above
-            (<code>sessionStorage</code>).
-        </p>
-
-        <h2>7. Your rights</h2>
-        <p>Under the GDPR you have the right to:</p>
-        <ul>
-            <li>access the data processed about you,</li>
-            <li>rectification,</li>
-            <li>erasure ("the right to be forgotten"),</li>
-            <li>restriction of processing,</li>
-            <li>object to processing,</li>
-            <li>data portability.</li>
-        </ul>
-        <p>
-            You may exercise these rights by contacting us at the details above.
-        </p>
-
-        <h2>8. Lodging a complaint</h2>
-        <p>
-            If you believe that the processing of your data is unlawful, you may lodge a
-            complaint with the Hungarian National Authority for Data Protection and
-            Freedom of Information (NAIH):<br>
-            Address: 1055 Budapest, Falk Miksa utca 9–11., Hungary<br>
-            Postal address: 1363 Budapest, Pf. 9., Hungary<br>
-            Phone: +36 1 391 1400<br>
-            Email: <a href="mailto:ugyfelszolgalat@naih.hu">ugyfelszolgalat@naih.hu</a><br>
-            Website: <a href="https://naih.hu" target="_blank" rel="noopener noreferrer">naih.hu</a>
-        </p>
-    </div>
+<main id="main" class="legal-page">
+    <article>
+        <h1>Privacy notice</h1>
+        <p>This is a fictional restaurant demo by Sandigital-Network Kft. The operator’s details and contact information are available on <a href="https://sandigital.hu/">sandigital.hu</a>. Read the <a href="privacy.html?lang=en">full English privacy notice</a>.</p>
+    </article>
 </main>
-
-<footer class="site-footer">
-    <div class="container footer-bottom">
-        <span>&copy; <span id="year"></span> Country Tanya Étterem. This is a demo website.</span>
-        <div class="footer-legal">
-            <a href="privacy-en.html">Privacy Notice</a>
-            <a href="impressum-en.html">Imprint</a>
-        </div>
-    </div>
-</footer>
-
-<script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-</script>
+<script src="js/site.js"></script>
 </body>
 </html>

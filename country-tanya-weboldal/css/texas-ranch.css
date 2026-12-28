@@ -1,12 +1,5 @@
-/* =========================================================
-   COUNTRY TANYA × TEXAS RANCH
-   Premium Western Design System
-   ========================================================= */
-
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Rye&family=Roboto+Slab:wght@500;600;700;800&display=swap");
-
 :root {
-    /* Texas Ranch palette */
+
     --color-cream: #f4ead8;
     --color-cream-dark: #e5d3b7;
 
@@ -25,7 +18,6 @@
 
     --color-border: rgba(72, 48, 31, 0.18);
 
-    /* Texas materials */
     --texas-walnut: #241710;
     --texas-walnut-light: #392419;
     --texas-leather: #874a2c;
@@ -52,11 +44,6 @@
     --shadow-lg:
         0 24px 60px rgba(20, 12, 8, 0.24);
 }
-
-
-/* =========================================================
-   GLOBAL
-   ========================================================= */
 
 body {
     background:
@@ -102,11 +89,6 @@ h4 {
     letter-spacing: -.025em;
 }
 
-
-/* =========================================================
-   HEADER — DARK WALNUT / BLACK IRON
-   ========================================================= */
-
 .site-header {
     background: #261a13;
     transition:
@@ -135,11 +117,6 @@ h4 {
 .site-header.solid .nav-links a {
     color: #f6e8cf;
 }
-
-
-/* =========================================================
-   BRAND
-   ========================================================= */
 
 .brand {
     font-family: var(--font-display);
@@ -200,11 +177,6 @@ h4 {
     filter: brightness(1.08);
 }
 
-
-/* =========================================================
-   NAVIGATION
-   ========================================================= */
-
 .nav-links a {
     font-family: var(--font-body);
     font-size: .9rem;
@@ -229,11 +201,6 @@ h4 {
     background: var(--texas-brass);
     color: #291c13;
 }
-
-
-/* =========================================================
-   BUTTONS — COGNAC LEATHER
-   ========================================================= */
 
 .btn {
     position: relative;
@@ -329,11 +296,6 @@ h4 {
     border-color: var(--texas-brass-light);
 }
 
-
-/* =========================================================
-   HERO — TEXAS RANCH CINEMATIC
-   ========================================================= */
-
 .hero {
     background: #1b120d;
 }
@@ -359,14 +321,11 @@ h4 {
             rgba(18,10,6,.36),
             transparent 45%
         ),
-        url("../assets/images/hero-texas-ranch.png");
+        url("../etterem-pult.webp");
 
     background-size: cover;
     background-position: 82% 42%;
 }
-
-
-/* finom vignette */
 
 .hero::after {
     content: "";
@@ -386,17 +345,12 @@ h4 {
     z-index: 0;
 }
 
-
-/* =========================================================
-   HERO CONTENT
-   ========================================================= */
-
 .hero-content {
     max-width: 690px;
 }
 
 .hero-content::before {
-    content: "★  COUNTRY TANYA  ★";
+    content: "★  LASSZÓ RANCH  ★";
 
     display: inline-block;
 
@@ -482,11 +436,6 @@ h4 {
     text-shadow: 0 3px 14px rgba(0,0,0,.24);
 }
 
-
-/* =========================================================
-   HERO SCROLL INDICATOR
-   ========================================================= */
-
 .hero-scroll-cue {
     color: rgba(239,215,176,.72);
 
@@ -502,11 +451,6 @@ h4 {
             transparent
         );
 }
-
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
 
 @media (max-width: 720px) {
 
@@ -532,9 +476,7 @@ h4 {
         width: 38px;
         height: 38px;
     }
-}/* =========================================================
-   FINAL HERO BACKGROUND FIX
-   ========================================================= */
+}
 
 .hero {
     position: relative;
@@ -561,7 +503,7 @@ h4 {
             rgba(20, 12, 8, 0.15) 72%,
             rgba(20, 12, 8, 0.04) 100%
         ),
-        url("../assets/images/hero-country-tanya.jpg") !important;
+        url("../etterem-belso.webp") !important;
 
     background-size: cover !important;
     background-position: center center !important;
@@ -580,10 +522,6 @@ h4 {
 .hero::after {
     z-index: 1;
 }
-
-/* =========================================================
-   REFINED COUNTRY HOUSE STYLE
-   ========================================================= */
 
 :root {
     --color-cream: #f6f0e5;
@@ -646,7 +584,6 @@ h4 {
     color: var(--color-text-soft);
 }
 
-/* Header */
 .site-header {
     background: #261a13;
     border-bottom: 1px solid transparent;
@@ -723,7 +660,6 @@ h4 {
     box-shadow: 0 8px 20px rgba(33, 18, 11, .28);
 }
 
-/* Hero */
 .hero {
     min-height: 100vh;
     min-height: 100dvh;
@@ -740,7 +676,7 @@ h4 {
             rgba(27, 20, 15, .12) 100%
         ),
         linear-gradient(0deg, rgba(27, 20, 15, .24), transparent 48%),
-        url("../assets/images/hero-country-tanya.jpg") !important;
+        url("../etterem-belso.webp") !important;
     background-position: center center !important;
 }
 
@@ -802,7 +738,6 @@ h4 {
     color: rgba(245, 225, 190, .8);
 }
 
-/* About and feature cards */
 .about-grid {
     align-items: center;
     gap: clamp(36px, 6vw, 76px);
@@ -846,7 +781,6 @@ h4 {
     color: var(--texas-brass-light);
 }
 
-/* Menu */
 .menu-section {
     background:
         linear-gradient(180deg, rgba(255, 250, 242, .34), transparent 28%),
@@ -917,7 +851,6 @@ h4 {
     scroll-margin-top: calc(var(--header-height) + 120px);
 }
 
-/* Gallery */
 .gallery-section {
     background: #30251d;
     border-top-color: rgba(193, 160, 106, .28);
@@ -960,7 +893,6 @@ h4 {
     background: var(--texas-leather);
 }
 
-/* Contact and hours */
 .hours-table tr {
     border-bottom-color: rgba(114, 81, 59, .18);
 }
@@ -975,31 +907,12 @@ h4 {
     white-space: nowrap;
 }
 
-.contact-item {
-    gap: 14px;
-}
-
-.contact-icon {
-    flex: 0 0 42px;
-    width: 42px;
-    height: 42px;
-    border: 1px solid rgba(193, 160, 106, .36);
-    border-radius: 50%;
-    background: #efe3cf;
-}
-
-.contact-item a {
-    text-decoration-color: rgba(135, 63, 41, .32);
-    text-underline-offset: 3px;
-}
-
 .map-embed {
     border: 1px solid rgba(114, 81, 59, .28);
     border-radius: 7px;
     box-shadow: var(--shadow-md);
 }
 
-/* Footer */
 .site-footer {
     padding: 40px 0 18px !important;
     border-top: 1px solid rgba(193, 160, 106, .38);
@@ -1040,21 +953,6 @@ h4 {
 .footer-navigation a:hover,
 .footer-col a:hover {
     color: var(--texas-brass-light);
-}
-
-.footer-social a {
-    border: 1px solid rgba(228, 201, 144, .26);
-    background: rgba(255, 250, 242, .07);
-}
-
-.footer-social a:hover {
-    border-color: rgba(228, 201, 144, .58);
-    background: rgba(193, 160, 106, .2);
-}
-
-.footer-social svg {
-    width: 18px;
-    height: 18px;
 }
 
 .footer-bottom {
@@ -1190,10 +1088,6 @@ h4 {
     .chat-fab .fab-icon {
         font-size: 1.2rem;
     }
-
-    .contact-item {
-        align-items: flex-start;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1201,10 +1095,6 @@ h4 {
         transition: none;
     }
 }
-
-/* =========================================================
-   OLD WEST COUNTRY HOUSE FINISH
-   ========================================================= */
 
 :root {
     --font-western: "Rye", "Roboto Slab", Georgia, serif;
@@ -1270,7 +1160,6 @@ h1,
     font-family: "Roboto Slab", Georgia, serif;
 }
 
-/* Paired stars frame each section label without changing its alignment. */
 .section-tag {
     display: inline-flex;
     width: fit-content;
@@ -1314,7 +1203,6 @@ h1,
         linear-gradient(90deg, transparent, rgba(153, 84, 56, .64), transparent);
 }
 
-/* A framed ranch sign and a strong, readable restaurant name. */
 .hero-content::before {
     padding: 9px 16px;
     border: 3px double rgba(228, 196, 135, .72);
@@ -1367,7 +1255,6 @@ h1,
     box-shadow: inset 0 0 0 3px rgba(42, 27, 19, .16);
 }
 
-/* Carved leather-and-brass buttons, with no traveling shine overlay. */
 .btn {
     min-height: 49px;
     padding: 13px 22px;
@@ -1408,7 +1295,6 @@ h1,
     background: rgba(38, 26, 19, .72);
 }
 
-/* The about photo and cards borrow the fine double rule of old menu boards. */
 .about-image {
     padding: 8px;
     border: 3px double rgba(153, 84, 56, .56);
@@ -1430,7 +1316,6 @@ h1,
     color: var(--texas-brass-light);
 }
 
-/* Parchment menu paper, centered category rail, and fine engraved rules. */
 .menu-section {
     background:
         linear-gradient(180deg, rgba(237, 222, 194, .36), transparent 260px),
@@ -1552,7 +1437,6 @@ h1,
     color: #655649;
 }
 
-/* Rich timber gallery with brass-edged photographs. */
 .gallery-section {
     border-top: 3px double rgba(228, 196, 135, .4);
     border-bottom: 3px double rgba(228, 196, 135, .32);
@@ -1603,7 +1487,6 @@ h1,
     color: #fff3dc;
 }
 
-/* A warm parchment panel makes the practical details easy to scan. */
 #contact {
     background:
         linear-gradient(180deg, rgba(255, 250, 240, .025), transparent),
@@ -1654,24 +1537,6 @@ h1,
     color: #743d28;
 }
 
-#contact .contact-item {
-    color: #443327;
-}
-
-#contact .contact-item a {
-    color: #6f3826;
-}
-
-#contact .contact-item a:hover {
-    color: #a65335;
-}
-
-#contact .contact-icon {
-    border: 2px solid rgba(153, 84, 56, .38);
-    border-radius: 4px;
-    background: #eaddc6;
-}
-
 #contact .map-embed {
     border: 4px double rgba(187, 146, 82, .74);
     border-radius: 3px;
@@ -1679,7 +1544,6 @@ h1,
     box-shadow: 0 14px 32px rgba(13, 9, 6, .24);
 }
 
-/* Tie booking and the horizontal desktop footer into the same palette. */
 .booking-section {
     border-top: 3px double rgba(228, 196, 135, .5);
     border-bottom: 3px double rgba(228, 196, 135, .38);
@@ -1716,17 +1580,6 @@ h1,
 .footer-navigation a {
     font-family: "Roboto Slab", Georgia, serif;
     font-size: .82rem;
-}
-
-.footer-social a {
-    border: 1px solid rgba(228, 196, 135, .48);
-    border-radius: 4px;
-    color: #f6e5c4;
-}
-
-.footer-social a:hover {
-    border-color: var(--texas-brass-light);
-    background: rgba(187, 146, 82, .18);
 }
 
 @media (max-width: 720px) {
@@ -1896,7 +1749,7 @@ h1,
     }
 }
 
-@media (max-width: 960.99px) {
+@media (max-width: 960px) {
     .site-header > .container {
         padding-inline: clamp(12px, 4vw, 36px);
         gap: clamp(10px, 2.5vw, 24px);

@@ -1,858 +1,392 @@
-/* =========================================================
-   COUNTRY TANYA ÉTTEREM — AI CHAT WIDGET
-   =========================================================
-   Kommunikál a MEGLÉVŐ, változatlan n8n PROD webhookkal.
-   A request/response contract megegyezik a Valenne frontend
-   (index-2-chatbot-kesz-FIXED.html) által használttal.
+document.addEventListener("DOMContentLoaded", () => {
+    const panel = document.createElement("dialog");
+    panel.id = "chatPanel";
+    panel.setAttribute("aria-labelledby", "chatHeaderTitle");
+    panel.innerHTML = `
+        <div class="desk-head">
+            <button id="deskBack">←</button>
+            <div><strong id="chatHeaderTitle"></strong><small></small></div>
+            <div class="desk-lang"><button>HU</button><button>EN</button></div>
+            <button id="chatCloseBtn">×</button>
+        </div>
+        <div id="chatBody" tabindex="-1"></div>
+        <form class="desk-compose">
+            <input id="chatInput" autocomplete="off" maxlength="500">
+            <button id="chatSendBtn">↑</button>
+        </form>
+        <div class="desk-privacy"></div>`;
+    document.body.append(panel);
+    const get = selector => panel.querySelector(selector);
+    const body = get("#chatBody"), input = get("input"), form = get("form");
+    const back = get("#deskBack"), close = get("#chatCloseBtn");
+    const fab = document.getElementById("chatFab");
+    const t = (hu, en) => SiteLanguage.get() === "en" ? en : hu;
+    const steps = ["date", "time", "guests", "name", "email", "notes", "review", "done"];
+    const paths = {
+        phone: "M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-3 2C10 20 4 14 3 6q0-3 2-3Z",
+        online: "M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5",
+        date: "M10 4Q11 12 18 13Q11 14 10 22Q9 14 2 13Q9 12 10 4ZM19 2v6m-3-3h6"
+    };
+    let view, step, answers, error, record, editing, lookup;
 
-   A frontend NEM dönt intent-ről — kizárólag megjeleníti a
-   backend (n8n) válaszát, annak "type" mezője alapján választva
-   megjelenítési formát (sima szöveg / success card / error card).
-========================================================= */
-
-(function () {
-    "use strict";
-
-    // Az induló nyelv az EGYSÉGES, közös weboldal-nyelvi állapotból jön
-    // (window.SiteLanguage — js/i18n.js), nem egy külön chat-only
-    // alapértelmezésből. Ha valamiért még nem töltődött be az i18n.js,
-    // visszaesünk a CHAT_CONFIG.defaultLanguage-re.
-    let currentLanguage = (window.SiteLanguage ? window.SiteLanguage.get() : null)
-        || (CHAT_CONFIG.defaultLanguage === "en" ? "en" : "hu");
-    let isBusy = false;
-    let sessionId = null;
-
-    // Igaz, amint a felhasználó ténylegesen elküldött egy üzenetet —
-    // ettől kezdve a nyelvváltás már NEM írja felül visszamenőleg
-    // az üdvözlő üzenetet (vagy bármi mást a beszélgetésben).
-    let hasRealConversationStarted = false;
-
-    // A foglalási mód-választó panel (AI vs. manuális/online) sora a
-    // chat-body-ban — élőben tartva, hogy nyelvváltáskor a HELYBEN
-    // látható tartalmát (cím, gombok, vagy éppen nyitott űrlap mezői)
-    // frissíteni tudjuk anélkül, hogy a beírt adatok elvesznének.
-    let bookingChoiceRow = null;
-    // A manuális űrlapba korábban beírt értékek — megőrizzük "Vissza"
-    // navigáció és nyelvváltás között is, hogy a felhasználó ne veszítse
-    // el, amit már kitöltött.
-    let manualFormValues = { date: "", time: "", guests: "", name: "", phone: "", email: "", notes: "" };
-
-    // DOM refs (betöltve DOMContentLoaded-kor)
-    let chatFab, chatPanel, chatBody, chatInput, chatSendBtn, chatCloseBtn;
-    let chatQuickActions, chatPrivacyNotice, chatOnlineStatus, chatFabLabel;
-    let langButtons;
-
-    /* ==================== SESSION / HISTORY ==================== */
-
-    function getSessionId() {
-        if (sessionId) return sessionId;
-        try {
-            let stored = sessionStorage.getItem(CHAT_CONFIG.sessionIdStorageKey);
-            if (!stored) {
-                stored = "ctd-" + Date.now().toString(36) + "-" +
-                    Math.random().toString(36).slice(2, 10);
-                sessionStorage.setItem(CHAT_CONFIG.sessionIdStorageKey, stored);
+    function add(parent, tag, text = "", cls = "") {
+        const el = document.createElement(tag);
+        el.className = cls;
+        el.textContent = text;
+        parent.append(el);
+        return el;
+    }
+    function button(parent, text, action, cls) {
+        const el = add(parent, "button", text, cls);
+        el.type = "button";
+        el.onclick = action;
+        return el;
+    }
+    function icon(parent, key) {
+        add(parent, "span", "", "desk-icon").innerHTML =
+            `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
+    }
+    function hours() {
+        const h = RESTAURANT_CONFIG.openingHours;
+        return t("Hétfő–szombat ", "Monday–Saturday ") + h[0].hours + t("\nVasárnap ", "\nSunday ") + h[6].hours;
+    }
+    function navigate(route) {
+        panel.querySelector(".desk-outgoing")?.remove();
+        const reverse = route === "choose";
+        const motion = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (motion && view === "choose" && !reverse && body.childElementCount) {
+            const outgoing = add(panel, "div", "", "desk-outgoing");
+            outgoing.inert = true;
+            outgoing.style.top = body.offsetTop + "px";
+            outgoing.style.height = body.offsetHeight + "px";
+            outgoing.append(...body.children);
+            outgoing.animate([{opacity: 1}, {opacity: 0, transform: "translateX(-36px)"}],
+                {duration: 150, easing: "ease-in"}).onfinish = () => outgoing.remove();
+        }
+        view = route === "date" ? "ai" : route;
+        step = 0;
+        answers = {};
+        input.value = "";
+        error = record = null;
+        editing = false;
+        lookup = {code: "", email: ""};
+        render();
+        if (motion) {
+            body.animate([{opacity: 0, transform: "translateX(" + (reverse ? -32 : 32) + "px)"},
+                {opacity: 1, transform: "none"}], {duration: 240, easing: "ease-out", delay: reverse ? 0 : 80, fill: "backwards"});
+        }
+    }
+    function choose(titles) {
+        const intro = add(body, "div", "", "desk-intro");
+        const logo = add(intro, "img");
+        logo.alt = "";
+        logo.src = "favicon.svg";
+        add(intro, "h2", titles.choose);
+        add(intro, "p", t("Hogyan szeretne foglalni?", "How would you like to book?"));
+        const list = add(body, "div", "", "desk-list");
+        for (const [key, title, detail] of [
+            ["phone", t("Telefonon", "By phone"), t("Telefonos foglalás kipróbálása", "Try the phone booking demo")],
+            ["online", t("Online űrlap", "Online form"), t("Gyors foglalás pár kattintással", "Book in just a few clicks")],
+            ["date", titles.ai, t("Foglaljon beszélgetve, lépésről lépésre", "Chat with us, step by step")]
+        ]) {
+            const card = key === "online" ? add(list, "a") : button(list, "", () => navigate(key));
+            if (key === "online") card.href = "foglalas.html?lang=" + SiteLanguage.get() + "#reservation";
+            icon(card, key);
+            const copy = add(card, "span");
+            add(copy, "strong", title);
+            add(copy, "span", detail);
+            add(card, "span", "›", "desk-arrow").ariaHidden = "true";
+        }
+        const links = add(body, "div", "", "desk-links");
+        for (const key of ["modify", "cancel", "hours"]) {
+            if (links.children.length) links.append(" · ");
+            button(links, titles[key], () => navigate(key));
+        }
+    }
+    function phone() {
+        const box = add(body, "div", "", "desk-sheet");
+        const number = t("[telefonszám]", "[phone number]");
+        icon(box, "phone");
+        const line = add(box, "strong", number);
+        add(box, "p", hours());
+        button(box, t("Hívás", "Call"), () => {
+            answers.callShown = true;
+            showDemo();
+            next.scrollIntoView({block: "nearest"});
+        }, "desk-primary");
+        const copy = button(box, t("Szám másolása", "Copy number"), async () => {
+            try {
+                await navigator.clipboard.writeText(number);
+            } catch {
+                getSelection().selectAllChildren(line);
+                if (!document.execCommand("copy")) {
+                    copy.textContent = t("Másolja a kijelölt szöveget", "Copy the selected text");
+                    return;
+                }
+                getSelection().removeAllRanges();
             }
-            sessionId = stored;
-        } catch (e) {
-            sessionId = "ctd-fallback-" + Date.now();
-        }
-        return sessionId;
-    }
-
-    function loadHistory() {
-        try {
-            const raw = sessionStorage.getItem(CHAT_CONFIG.historyStorageKey);
-            const parsed = raw ? JSON.parse(raw) : [];
-            return Array.isArray(parsed) ? parsed : [];
-        } catch (e) {
-            return [];
-        }
-    }
-
-    function saveHistory(history) {
-        try {
-            sessionStorage.setItem(
-                CHAT_CONFIG.historyStorageKey,
-                JSON.stringify(history.slice(-CHAT_CONFIG.historyMaxMessages))
-            );
-        } catch (e) {
-            /* privát böngészés — nem kritikus */
-        }
-    }
-
-    function appendToHistory(role, content) {
-        if (!content) return;
-        const history = loadHistory();
-        history.push({ role, content: String(content) });
-        saveHistory(history);
-    }
-
-    /* ==================== UI STRINGS ==================== */
-
-    function t(key) {
-        const strings = CHAT_UI_STRINGS[currentLanguage] || CHAT_UI_STRINGS.hu;
-        return strings[key] || "";
-    }
-
-    function applyUiStrings() {
-        chatOnlineStatus.textContent = t("onlineStatus");
-        chatInput.placeholder = t("inputPlaceholder");
-        chatSendBtn.setAttribute("aria-label", t("sendButton"));
-        chatCloseBtn.setAttribute("aria-label", t("closeButton"));
-        chatFabLabel.textContent = t("openButton");
-
-        const headerTitleEl = document.getElementById("chatHeaderTitle");
-        if (headerTitleEl) headerTitleEl.textContent = `Country Tanya · ${t("headerTitle")}`;
-
-        const inputLabelEl = document.querySelector('label[for="chatInput"]');
-        if (inputLabelEl) inputLabelEl.textContent = t("inputLabel");
-
-        document.querySelector(".chat-lang-toggle")?.setAttribute("aria-label", t("langToggleAria"));
-
-        chatQuickActions.innerHTML = `
-            <button type="button" class="chat-quick-btn" data-quick="book">${t("quickBook")}</button>
-            <button type="button" class="chat-quick-btn" data-quick="modify">${t("quickModify")}</button>
-            <button type="button" class="chat-quick-btn" data-quick="cancel">${t("quickCancel")}</button>
-            <button type="button" class="chat-quick-btn" data-quick="hours">${t("quickHours")}</button>
-        `;
-        chatQuickActions.querySelectorAll("[data-quick]").forEach(btn => {
-            btn.addEventListener("click", () => handleQuickAction(btn.dataset.quick));
+            copy.textContent = t("Másolva ✓", "Copied ✓");
         });
-
-        // A jogi oldal linkje a chat AKTUÁLIS nyelvét követi, hogy a
-        // főoldalról (chatből) megnyitott jogi oldal a kiválasztott
-        // nyelven jelenjen meg (privacy.html / privacy-en.html — a jogi
-        // TARTALOM maga nem itt, hanem azokban a fájlokban van).
-        const privacyHref = currentLanguage === "en" ? "privacy-en.html" : "privacy.html";
-        chatPrivacyNotice.innerHTML =
-            `${t("privacyNotice")}<a href="${privacyHref}">${t("privacyLinkText")}</a>.`;
+        copy.setAttribute("aria-live", "polite");
+        const notice = add(box, "small");
+        notice.setAttribute("role", "status");
+        const next = button(box, t("Próbafoglalás folytatása a chatben", "Continue demo booking in chat"), () => navigate("date"));
+        next.hidden = true;
+        function showDemo() {
+            notice.textContent = t("Demó oldal – a telefonos foglalás itt csak bemutató, valódi hívás nem indul.", "Demo site – phone booking is for demonstration only, no real call is made.");
+            next.hidden = false;
+        }
+        if (answers.callShown) showDemo();
     }
-
-    function handleQuickAction(action) {
-        const prompts = {
-            hu: {
-                book: "Szeretnék asztalt foglalni.",
-                modify: "Módosítani szeretném a foglalásomat.",
-                cancel: "Le szeretném mondani a foglalásomat.",
-                hours: "Mikor vannak nyitva?"
-            },
-            en: {
-                book: "I'd like to book a table.",
-                modify: "I'd like to modify my reservation.",
-                cancel: "I'd like to cancel my reservation.",
-                hours: "What are your opening hours?"
+    const noMatch = ["Nem találtunk foglalást ezzel a kóddal és e-mail címmel.", "No booking found with this code and email address."];
+    const locked = ["Ez a foglalás már nem módosítható.", "This booking can no longer be changed."];
+    function manage() {
+        const box = add(body, "div", "", "desk-sheet");
+        if (view === "hours") return add(box, "p", hours());
+        if (!record) {
+            const search = add(box, "form", "", "booking-search");
+            search.noValidate = true;
+            search.autocomplete = "off";
+            for (const [field, title] of [["code", t("Foglalási kód", "Booking code")], ["email", t("E-mail-cím", "Email address")]]) {
+                const label = add(search, "label", title);
+                const el = add(label, "input");
+                el.type = field === "email" ? "email" : "text";
+                el.value = lookup[field];
+                el.ariaLabel = title;
+                el.oninput = () => { lookup[field] = el.value; };
             }
-        };
-        const text = (prompts[currentLanguage] || prompts.hu)[action];
-        if (!text) return;
-        chatInput.value = text;
-        sendMessage();
-    }
-
-    /* ==================== LANGUAGE TOGGLE ==================== */
-
-    function setLanguage(lang) {
-        currentLanguage = lang === "en" ? "en" : "hu";
-        langButtons.forEach(btn => {
-            const active = btn.dataset.lang === currentLanguage;
-            btn.classList.toggle("active", active);
-            btn.setAttribute("aria-pressed", String(active));
-        });
-        applyUiStrings();
-
-        // A statikus üdvözlő üzenetet is frissítjük — de KIZÁRÓLAG addig,
-        // amíg a felhasználó nem kezdett még valódi beszélgetést. Így a
-        // váltás nem fordítja vissza a már elhangzott, valódi
-        // felhasználói/AI üzeneteket, és nem hoz létre új buborékot.
-        //
-        // Szándékosan NEM tárolt DOM-referenciára támaszkodunk, hanem
-        // minden nyelvváltáskor élőben megkeressük az aktuális üdvözlő
-        // elemet a data-chat-welcome="true" jelölő alapján — így nincs
-        // törékeny, esetlegesen elavulttá váló referencia-állapot.
-        if (!hasRealConversationStarted && chatBody) {
-            const welcomeRow = chatBody.querySelector('[data-chat-welcome="true"]');
-            const bubbleEl = welcomeRow && welcomeRow.querySelector(".bubble");
-            if (bubbleEl) bubbleEl.textContent = t("welcomeMessage");
+            add(search, "button", t("Foglalás keresése", "Find booking"), "desk-primary").type = "submit";
+            add(box, "small", t("Minták", "Examples") + " · " + demoBooking.samples.join(" / ") + " · demo@example.com");
+            search.onsubmit = event => {
+                event.preventDefault();
+                try {
+                    record = demoBooking.find(lookup.code, lookup.email);
+                    error = record ? null : noMatch;
+                } catch { error = "storage"; }
+                render();
+            };
+        } else {
+            const cancelled = record.status === "cancelled";
+            add(box, "b", cancelled ? t("Foglalás lemondva", "Booking cancelled") : record.code);
+            const details = add(box, "dl", "", "booking-details");
+            for (const [label, value] of [
+                [t("Dátum", "Date"), record.date], [t("Időpont", "Time"), record.time],
+                [t("Létszám", "Guests"), record.guests], [t("Név", "Name"), record.name],
+                [t("Állapot", "Status"), cancelled ? t("Lemondva", "Cancelled") : t("Aktív", "Active")]
+            ]) {
+                add(details, "dt", label);
+                add(details, "dd", value);
+            }
+            if (demoBooking.canChange(record)) {
+                button(box, t("Módosítás", "Edit"), () => {
+                    editing = true;
+                    error = null;
+                    view = "ai";
+                    answers = {...record};
+                    input.value = answers.date;
+                    render();
+                }, "desk-primary");
+                button(box, t("Lemondás", "Cancel booking"), () => {
+                    if (!confirm(t("Biztosan lemondja a foglalást?", "Are you sure you want to cancel this booking?"))) return;
+                    try {
+                        record = demoBooking.cancel(record);
+                        error = record ? null : locked;
+                    } catch { error = "storage"; }
+                    render();
+                });
+            } else if (!cancelled) add(box, "small", t(...locked));
         }
-
-        // A foglalási mód-választó / nyitott manuális űrlap is azonnal,
-        // oldalfrissítés nélkül vált nyelvet — a beírt adatok megmaradnak.
-        refreshBookingChoiceLanguage();
+        showError();
     }
-
-    /* ==================== OPEN / CLOSE ==================== */
-
-    function openChat() {
-        chatPanel.hidden = false;
-        chatFab.hidden = true;
-        document.addEventListener("keydown", onPanelKeydown);
-
-        if (!chatBody.dataset.initialized) {
-            chatBody.dataset.initialized = "true";
-            const welcomeRow = appendSystemBubble(t("welcomeMessage"), "assistant");
-            welcomeRow.dataset.chatWelcome = "true";
-
-            // A foglalási mód-választó panel közvetlenül az üdvözlő
-            // üzenet ALATT jelenik meg, egyetlen alkalommal chat-
-            // munkamenetenként (ugyanaz a data-initialized kapu védi,
-            // mint a welcome bubble-t — nem duplikálódik újranyitáskor).
-            bookingChoiceRow = document.createElement("div");
-            bookingChoiceRow.className = "chat-msg-row assistant";
-            bookingChoiceRow.dataset.chatBookingChoice = "true";
-            chatBody.appendChild(bookingChoiceRow);
-            renderBookingChoicePanel();
+    function showError() {
+        if (error) add(body, "div", error === "storage" ? demoBooking.storageError() : t(...error), "desk-error").setAttribute("role", "alert");
+    }
+    const today = () => demoBooking.clock.format(new Date()).split(" ")[0];
+    const slots = () => demoBooking.availableTimes(answers.date);
+    function submit(value) {
+        const key = steps[step];
+        value = value.trim();
+        if (!value.includes("@")) {
+            if (/(?:^|\s)(?:lemond\p{L}*|cancel)(?=$|[\s.!?])/iu.test(value)) return navigate("cancel");
+            if (/(?:^|\s)(?:m[oó]dos[ií]t\p{L}*|modify|edit|change)(?=$|[\s.!?])/iu.test(value)) return navigate("modify");
         }
-
-        window.setTimeout(() => chatInput.focus(), 50);
+        error = null;
+        if (key === "date") {
+            if (/^(ma|today)$/i.test(value)) value = today();
+            if (/^(holnap|tomorrow)$/i.test(value)) {
+                const d = new Date(today() + "T12:00Z");
+                d.setUTCDate(d.getUTCDate() + 1);
+                value = d.toISOString().slice(0, 10);
+            }
+            const day = new Date(value + "T12:00Z");
+            if (!/^\d{4}-\d\d-\d\d$/.test(value) || value < today() || isNaN(day) || day.toISOString().slice(0,10) !== value)
+                error = ["Adjon meg mai vagy későbbi dátumot (ÉÉÉÉ-HH-NN).", "Enter today or a later date (YYYY-MM-DD)."];
+            else if (!demoBooking.availableTimes(value).length)
+                error = ["Nincs több időpont. Válasszon másik napot.", "No slots left. Choose another day."];
+        }
+        if (key === "time" && !slots().includes(value)) error = ["Válasszon elérhető időpontot.", "Choose an available time."];
+        if (key === "guests" && !/^([1-9]|1\d|20)$/.test(value)) error = ["Írjon egész számot 1 és 20 között.", "Enter a whole number from 1 to 20."];
+        if (key === "name" && !/\p{L}.*\p{L}/u.test(value)) error = ["Adjon meg egy fiktív nevet.", "Enter a fictional name."];
+        if (key === "email" && !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(value)) error = ["Adjon meg érvényes e-mail-címet.", "Enter a valid email address."];
+        if (!error) {
+            answers[key] = value;
+            step = editing && key === "guests" ? steps.indexOf("notes") : step + 1;
+            input.value = answers[steps[step]] || "";
+        }
+        render();
+        if (!form.hidden && (error || step >= 3)) input.focus();
     }
-
-    function closeChat() {
-        chatPanel.hidden = true;
-        chatFab.hidden = false;
-        document.removeEventListener("keydown", onPanelKeydown);
-        chatFab.focus();
-    }
-
-    function onPanelKeydown(e) {
-        if (e.key === "Escape") closeChat();
-    }
-
-    /* ==================== FOGLALÁSI MÓD-VÁLASZTÓ + MANUÁLIS ŰRLAP ====================
-       Ugyanazt a Maison/Country Tanya foglalási infrastruktúrát használja,
-       mint az AI chat: a manuális űrlap NEM ír közvetlenül adatbázisba és
-       NEM dönt kapacitásról/nyitvatartásról — kizárólag egy pontosan
-       strukturált, egyértelmű természetes nyelvi üzenetet állít össze a
-       validált mezőkből, és ugyanazon a webhookon (CHAT_CONFIG.webhookUrl),
-       ugyanazzal a session_id/history/restaurant_id kontextussal küldi el,
-       mint egy begépelt chat-üzenetet (lásd submitToBackend). A backend
-       (n8n) így AZONOS üzleti logikával (kapacitás-, nyitvatartás-ellenőrzés,
-       foglalási kód generálás, visszaigazolás) dolgozza fel — a frontend
-       sosem dönt ezekről, csak megjeleníti a kapott választ.
-    */
-
-    function renderBookingChoicePanel() {
-        if (!bookingChoiceRow) return;
-
-        // Az AI-foglalás az elsődleges, hangsúlyos CTA (nagyobb, kiemelt
-        // háttér, primary gomb); az online/manuális lehetőség egy
-        // visszafogott elválasztó ("Inkább hagyományosan foglalna?") alatt,
-        // kisebb, másodlagos (ghost) gombként jelenik meg — de EGYIK sincs
-        // elrejtve, mindkettő ugyanúgy kattintható marad.
-        bookingChoiceRow.innerHTML = `
-            <div class="chat-card booking-choice-card">
-                <div class="chat-card-body booking-choice-body">
-                    <div class="booking-choice-ai">
-                        <p class="booking-choice-ai-eyebrow">${escapeHtml(t("bookingChoiceAiEyebrow"))}</p>
-                        <p class="booking-choice-ai-subtitle">${escapeHtml(t("bookingChoiceAiSubtitle"))}</p>
-                        <button type="button" class="btn btn-primary booking-choice-ai-btn" data-choice="ai">${escapeHtml(t("bookingChoiceAiBtn"))}</button>
-                    </div>
-                    <div class="booking-choice-divider"><span>${escapeHtml(t("bookingChoiceManualPrompt"))}</span></div>
-                    <button type="button" class="btn btn-ghost booking-choice-manual-btn" data-choice="manual">${escapeHtml(t("bookingChoiceManualBtn"))}</button>
-                </div>
-            </div>
-        `;
-
-        bookingChoiceRow.querySelector('[data-choice="ai"]').addEventListener("click", () => {
-            // A jelenlegi AI chat-alapú foglalást indítja — a panel eltűnik,
-            // a felhasználó a MEGLÉVŐ, változatlan chat-beviteli mezőt
-            // használja tovább (a meglévő AI foglalási logikát nem érinti).
-            bookingChoiceRow.remove();
-            bookingChoiceRow = null;
-            chatInput.focus();
-        });
-        bookingChoiceRow.querySelector('[data-choice="manual"]').addEventListener("click", renderManualFormPanel);
-
-        scrollToBottom();
-    }
-
-    function manualFormFieldConfig() {
-        return [
-            { name: "date", type: "date", labelKey: "manualFormDate" },
-            { name: "time", type: "time", labelKey: "manualFormTime" },
-            { name: "guests", type: "number", labelKey: "manualFormGuests", extra: 'min="1" max="20" inputmode="numeric"' },
-            { name: "name", type: "text", labelKey: "manualFormName", extra: 'autocomplete="name"' },
-            { name: "phone", type: "tel", labelKey: "manualFormPhone", extra: 'autocomplete="tel"' },
-            { name: "email", type: "email", labelKey: "manualFormEmail", extra: 'autocomplete="email"' }
+    function conversation() {
+        const prompts = [
+            t("Szívesen segítek asztalt foglalni! Melyik napra szeretne jönni?", "I'd be happy to help you book a table! Which day would you like to visit?"),
+            t("Mikor érkeznének?", "What time will you arrive?"),
+            t("Hány főre foglalna?", "How many guests?"),
+            t("Milyen névre foglalna? Kérjük, fiktív nevet írjon.", "What name should I use? Please enter a fictional name."),
+            t("Mi az e-mail-címe? Kérjük, fiktív címet írjon.", "Please enter a fictional email address."),
+            t("Van külön kérése?", "Any special requests?")
         ];
-    }
-
-    function renderManualFormPanel() {
-        if (!bookingChoiceRow) return;
-
-        const fields = manualFormFieldConfig();
-        const fieldsHtml = fields.map(f => `
-            <div class="mb-field">
-                <label for="mb-${f.name}">${escapeHtml(t(f.labelKey))}</label>
-                <input type="${f.type}" id="mb-${f.name}" name="${f.name}" ${f.extra || ""}>
-                <span class="mb-error" data-error-for="${f.name}"></span>
-            </div>
-        `).join("");
-
-        bookingChoiceRow.innerHTML = `
-            <div class="chat-card manual-booking-card">
-                <div class="chat-card-header">${escapeHtml(t("manualFormTitle"))}</div>
-                <form class="manual-booking-form" id="manualBookingForm" novalidate>
-                    ${fieldsHtml}
-                    <div class="mb-field">
-                        <label for="mb-notes">${escapeHtml(t("manualFormNotes"))}</label>
-                        <textarea id="mb-notes" name="notes" rows="2"></textarea>
-                    </div>
-                    <div class="mb-actions">
-                        <button type="button" class="btn btn-ghost" id="mbBackBtn">${escapeHtml(t("manualFormBack"))}</button>
-                        <button type="submit" class="btn btn-primary" id="mbSubmitBtn">${escapeHtml(t("manualFormSubmit"))}</button>
-                    </div>
-                </form>
-            </div>
-        `;
-
-        const form = bookingChoiceRow.querySelector("#manualBookingForm");
-
-        // Korábban beírt értékek visszatöltése (nyelvváltás / "Vissza" után).
-        form.querySelectorAll("input, textarea").forEach(el => {
-            if (manualFormValues[el.name]) el.value = manualFormValues[el.name];
-            el.addEventListener("input", () => {
-                manualFormValues[el.name] = el.value;
-            });
-        });
-
-        bookingChoiceRow.querySelector("#mbBackBtn").addEventListener("click", renderBookingChoicePanel);
-        form.addEventListener("submit", onManualFormSubmit);
-
-        scrollToBottom();
-    }
-
-    // Nyelvváltáskor a JELENLEG látható panelt (választó VAGY nyitott
-    // űrlap) helyben újrarendereljük az új nyelven — az űrlap esetén a
-    // manualFormValues megőrzi a beírt adatokat, így a felhasználó nem
-    // veszít el semmit egy HU<->EN váltással.
-    function refreshBookingChoiceLanguage() {
-        if (!bookingChoiceRow) return;
-        const hasForm = !!bookingChoiceRow.querySelector("#manualBookingForm");
-        if (hasForm) {
-            renderManualFormPanel();
-        } else {
-            renderBookingChoicePanel();
-        }
-    }
-
-    function validateManualForm(values) {
-        const errors = {};
-
-        if (!values.date) {
-            errors.date = t("errorRequired");
-        } else {
-            const parsed = new Date(values.date + "T00:00:00");
-            if (isNaN(parsed.getTime())) {
-                errors.date = t("errorDateInvalid");
-            } else {
-                const today = new Date();
-                today.setHours(0, 0, 0, 0);
-                if (parsed < today) errors.date = t("errorDatePast");
-            }
-        }
-
-        if (!values.time) {
-            errors.time = t("errorRequired");
-        } else if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(values.time)) {
-            errors.time = t("errorTimeInvalid");
-        }
-
-        if (!values.guests) {
-            errors.guests = t("errorRequired");
-        } else {
-            const guestsNum = Number(values.guests);
-            if (!Number.isInteger(guestsNum) || guestsNum < 1 || guestsNum > 20) {
-                errors.guests = t("errorGuestsInvalid");
-            }
-        }
-
-        if (!values.name || !values.name.trim()) {
-            errors.name = t("errorRequired");
-        }
-
-        if (!values.phone || !values.phone.trim()) {
-            errors.phone = t("errorRequired");
-        } else if (!/^[+\d][\d\s\-()]{5,}$/.test(values.phone.trim())) {
-            errors.phone = t("errorPhoneInvalid");
-        }
-
-        if (!values.email || !values.email.trim()) {
-            errors.email = t("errorRequired");
-        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) {
-            errors.email = t("errorEmailInvalid");
-        }
-
-        return errors;
-    }
-
-    function buildManualBookingMessage(v) {
-        const lines = [
-            t("manualBookingIntro"),
-            `${t("manualFormDate")}: ${v.date}`,
-            `${t("manualFormTime")}: ${v.time}`,
-            `${t("manualFormGuests")}: ${v.guests}`,
-            `${t("manualFormName")}: ${v.name.trim()}`,
-            `${t("manualFormPhone")}: ${v.phone.trim()}`,
-            `${t("manualFormEmail")}: ${v.email.trim()}`
-        ];
-        if (v.notes && v.notes.trim()) {
-            lines.push(`${t("manualFormNotesShort")}: ${v.notes.trim()}`);
-        }
-        return lines.join("\n");
-    }
-
-    async function onManualFormSubmit(e) {
-        e.preventDefault();
-        if (isBusy) return;
-
-        const form = e.target;
-        const values = {};
-        form.querySelectorAll("input, textarea").forEach(el => {
-            values[el.name] = el.value;
-        });
-        manualFormValues = values;
-
-        const errors = validateManualForm(values);
-
-        form.querySelectorAll(".mb-error").forEach(el => { el.textContent = ""; });
-        form.querySelectorAll(".has-error").forEach(el => { el.classList.remove("has-error"); });
-
-        const errorFields = Object.keys(errors);
-        if (errorFields.length) {
-            errorFields.forEach(field => {
-                const errEl = form.querySelector(`[data-error-for="${field}"]`);
-                if (errEl) errEl.textContent = errors[field];
-                const inputEl = form.querySelector(`[name="${field}"]`);
-                if (inputEl) inputEl.classList.add("has-error");
-            });
-            form.querySelector(`[name="${errorFields[0]}"]`)?.focus();
+        if (editing) prompts[0] = t("Melyik napra módosítaná a foglalást?", "Which date would you like for your booking?");
+        const key = steps[step];
+        const guestCount = answers.guests + t(" fő", answers.guests === "1" ? " guest" : " guests");
+        if (key === "done") {
+            const box = add(body, "div", "", "desk-sheet");
+            add(box, "b", editing ? t("Foglalás módosítva", "Booking updated") : t("Sikeres próbafoglalás", "Demo booking complete"));
+            demoBooking.showCode(add(box, "div"), answers.code);
+            add(box, "p", answers.date + " · " + answers.time + " · " + guestCount);
             return;
         }
-
-        const resultType = await submitManualBookingToBackend(values);
-
-        // Csak SIKERES foglalás/módosítás/lemondás esetén tűnik el végleg a
-        // panel — hiba vagy bizonytalan ("needs_info") válasz esetén az
-        // űrlap a beírt adatokkal visszaáll, hogy a felhasználó javíthasson
-        // és újraküldhesse, anélkül hogy mindent újra be kellene gépelnie.
-        if (resultType === "success" || resultType === "modified" || resultType === "cancelled") {
-            bookingChoiceRow?.remove();
-            bookingChoiceRow = null;
-        } else if (bookingChoiceRow) {
-            renderManualFormPanel();
+        for (let i = 0; i <= step && i < prompts.length; i++) {
+            if (editing && ["name", "email"].includes(steps[i])) continue;
+            add(body, "div", prompts[i], "desk-bubble");
+            if (i < step) add(body, "div", answers[steps[i]] || t("Kihagyás", "Skip"), "desk-bubble guest");
         }
-    }
-
-    /* ==================== RENDERING ==================== */
-
-    function scrollToBottom() {
-        chatBody.scrollTop = chatBody.scrollHeight;
-    }
-
-    function appendSystemBubble(text, role) {
-        const row = document.createElement("div");
-        row.className = `chat-msg-row ${role}`;
-        const bubble = document.createElement("div");
-        bubble.className = "bubble";
-        bubble.textContent = text;
-        row.appendChild(bubble);
-        chatBody.appendChild(row);
-        scrollToBottom();
-        return row;
-    }
-
-    function appendUserMessage(text) {
-        return appendSystemBubble(text, "user");
-    }
-
-    function appendAssistantMessage(text) {
-        return appendSystemBubble(text, "assistant");
-    }
-
-    function appendErrorMessage(text) {
-        const row = document.createElement("div");
-        row.className = "chat-msg-row error";
-        const bubble = document.createElement("div");
-        bubble.className = "bubble";
-        bubble.textContent = text;
-        row.appendChild(bubble);
-        chatBody.appendChild(row);
-        scrollToBottom();
-    }
-
-    function showTypingIndicator() {
-        const row = document.createElement("div");
-        row.className = "chat-msg-row assistant";
-        row.id = "typingRow";
-        row.setAttribute("aria-label", t("typingLabel"));
-        row.innerHTML = `
-            <div class="typing-indicator"><span></span><span></span><span></span></div>
-        `;
-        chatBody.appendChild(row);
-        scrollToBottom();
-        return row;
-    }
-
-    function removeTypingIndicator() {
-        document.getElementById("typingRow")?.remove();
-    }
-
-    function formatDate(dateStr) {
-        if (!dateStr) return "";
-        // ISO YYYY-MM-DD -> lokalizált megjelenítés
-        const parts = String(dateStr).split("-");
-        if (parts.length !== 3) return dateStr;
-        return currentLanguage === "en"
-            ? `${parts[0]}-${parts[1]}-${parts[2]}`
-            : `${parts[0]}.${parts[1]}.${parts[2]}.`;
-    }
-
-    function formatTime(timeStr) {
-        if (!timeStr) return "";
-        return String(timeStr).slice(0, 5);
-    }
-
-    function appendSuccessCard(kind, data) {
-        // kind: "book" | "modify" | "cancel"
-        const titleKey = kind === "book" ? "successBookTitle"
-            : kind === "modify" ? "successModifyTitle"
-            : "successCancelTitle";
-
-        const row = document.createElement("div");
-        row.className = "chat-msg-row assistant";
-
-        const card = document.createElement("div");
-        card.className = "chat-card";
-
-        const header = document.createElement("div");
-        header.className = "chat-card-header";
-        header.textContent = t(titleKey);
-        card.appendChild(header);
-
-        const body = document.createElement("div");
-        body.className = "chat-card-body";
-
-        if (data.booking_code) {
-            const codeBox = document.createElement("div");
-            codeBox.className = "booking-code-box";
-            codeBox.innerHTML = `
-                <div>
-                    <div style="font-size:0.76rem;color:var(--color-text-soft);">${t("bookingCodeLabel")}</div>
-                    <code>${escapeHtml(data.booking_code)}</code>
-                </div>
-                <button type="button" class="copy-btn" data-copy="${escapeHtml(data.booking_code)}">${t("copyButton")}</button>
-            `;
-            body.appendChild(codeBox);
-        }
-
-        if (data.date || data.time || data.guests) {
-            const details = document.createElement("div");
-            details.style.marginTop = "6px";
-            const rows = [];
-            if (data.date) rows.push(`<div class="chat-card-row"><span class="label">${currentLanguage === "en" ? "Date" : "Dátum"}</span><span class="value">${formatDate(data.date)}</span></div>`);
-            if (data.time) rows.push(`<div class="chat-card-row"><span class="label">${currentLanguage === "en" ? "Time" : "Időpont"}</span><span class="value">${formatTime(data.time)}</span></div>`);
-            if (data.guests) rows.push(`<div class="chat-card-row"><span class="label">${currentLanguage === "en" ? "Guests" : "Létszám"}</span><span class="value">${data.guests} ${t("guestsLabel")}</span></div>`);
-            details.innerHTML = rows.join("");
-            body.appendChild(details);
-        }
-
-        if (data.message) {
-            const msg = document.createElement("div");
-            msg.style.color = "var(--color-text-soft)";
-            msg.style.marginTop = "4px";
-            msg.textContent = data.message;
-            body.appendChild(msg);
-        }
-
-        card.appendChild(body);
-        row.appendChild(card);
-        chatBody.appendChild(row);
-
-        card.querySelector("[data-copy]")?.addEventListener("click", onCopyBookingCode);
-
-        scrollToBottom();
-    }
-
-    function onCopyBookingCode(e) {
-        const btn = e.currentTarget;
-        const code = btn.dataset.copy;
-        const done = () => {
-            const original = t("copyButton");
-            btn.textContent = t("copiedLabel");
-            btn.classList.add("copied");
-            window.setTimeout(() => {
-                btn.textContent = original;
-                btn.classList.remove("copied");
-            }, 1800);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(code).then(done).catch(done);
-        } else {
-            done();
-        }
-    }
-
-    function escapeHtml(str) {
-        const div = document.createElement("div");
-        div.textContent = String(str);
-        return div.innerHTML;
-    }
-
-    /* ==================== RESPONSE HANDLING ====================
-       A backend válaszát (type mező) jelenítjük meg — a frontend
-       nem dönt saját maga intent-ről, csak megjelenítési formátumot
-       választ a kapott type alapján.
-    */
-
-    const ERROR_TYPES = new Set([
-        "technical_error", "rate_limit", "invalid_origin", "invalid_input",
-        "invalid", "invalid_restaurant", "security_block", "not_found",
-        "full", "closed", "invalid_slot", "unauthorized"
-    ]);
-
-    function extractReply(data) {
-        if (typeof data === "string" && data.trim()) return data.trim();
-        if (Array.isArray(data) && data.length) return extractReply(data[0]);
-        if (!data || typeof data !== "object") return "";
-        const candidates = [data.reply, data.output, data.message, data.text, data.response, data.answer, data.content];
-        for (const v of candidates) {
-            if (typeof v === "string" && v.trim()) return v.trim();
-        }
-        if (data.data && typeof data.data === "object") return extractReply(data.data);
-        if (data.body && typeof data.body === "object") return extractReply(data.body);
-        return "";
-    }
-
-    function handleResponse(data) {
-        const payload = Array.isArray(data) ? data[0] : data;
-        const type = payload && typeof payload === "object" ? payload.type : undefined;
-        const replyText = extractReply(data);
-
-        if (type === "success" && payload.booking_code) {
-            appendSuccessCard("book", payload);
-            appendToHistory("assistant", replyText || t("successBookTitle"));
-            return type;
-        }
-        if (type === "modified") {
-            appendSuccessCard("modify", payload);
-            appendToHistory("assistant", replyText || t("successModifyTitle"));
-            return type;
-        }
-        if (type === "cancelled") {
-            appendSuccessCard("cancel", payload);
-            appendToHistory("assistant", replyText || t("successCancelTitle"));
-            return type;
-        }
-        if (type && ERROR_TYPES.has(type)) {
-            const msg = replyText || t("networkError");
-            appendErrorMessage(msg);
-            appendToHistory("assistant", msg);
-            return type;
-        }
-
-        // needs_info / általános kérdés / ismeretlen type — sima assistant üzenet
-        if (replyText) {
-            appendAssistantMessage(replyText);
-            appendToHistory("assistant", replyText);
-        } else {
-            const fallback = currentLanguage === "en"
-                ? "I received your message, but no text response came back from the server."
-                : "Megkaptam az üzenetet, de a szerver nem küldött vissza szöveges választ.";
-            appendAssistantMessage(fallback);
-        }
-        return type || "needs_info";
-    }
-
-    /* ==================== SEND ==================== */
-
-    function setBusy(busy) {
-        isBusy = busy;
-        chatSendBtn.disabled = busy;
-        chatInput.disabled = busy;
-
-        // A manuális foglalási űrlap "Foglalás véglegesítése" gombja is
-        // letiltásra kerül küldés közben (dupla beküldés elleni védelem) —
-        // ha éppen az az űrlap küldött be egy kérést.
-        const mbSubmitBtn = document.getElementById("mbSubmitBtn");
-        if (mbSubmitBtn) {
-            mbSubmitBtn.disabled = busy;
-            mbSubmitBtn.textContent = busy ? t("manualFormSubmitting") : t("manualFormSubmit");
-        }
-    }
-
-    // Közös, alacsony szintű hálózati hívás — mind az AI chat (folyószöveg),
-    // mind a manuális/online foglalás (strukturált JSON) ugyanezen az EGY
-    // függvényen megy át, csak eltérő URL-t és body-t adnak neki. A válasz
-    // feldolgozása (handleResponse) és a hibakezelés/typing-indikátor/
-    // busy-állapot minden esetben AZONOS — a frontend sosem dönt saját maga
-    // kapacitásról/foglalási logikáról, csak a backend válaszát jeleníti meg.
-    // Visszaadja a válasz "type" mezőjét (pl. "success"/"modified"/
-    // "cancelled"/hibatípus/"needs_info"), hogy a hívó eldönthesse, mi
-    // történjen ezután (pl. a manuális űrlap eltűnjön-e vagy maradjon).
-    async function performBackendRequest(url, body, displayText) {
-        hasRealConversationStarted = true;
-        appendUserMessage(displayText);
-        appendToHistory("user", displayText);
-
-        setBusy(true);
-        showTypingIndicator();
-
-        const controller = new AbortController();
-        const timeoutId = window.setTimeout(() => controller.abort(), CHAT_CONFIG.requestTimeoutMs);
-
-        try {
-            const response = await fetch(url, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json, text/plain"
-                },
-                body: JSON.stringify(body),
-                signal: controller.signal
+        const chips = add(body, "div", "", "desk-chips");
+        const chip = label => button(chips, label, () => submit(label));
+        if (key === "date") {
+            chip(t("Ma", "Today"));
+            chip(t("Holnap", "Tomorrow"));
+            button(chips, t("Másik nap", "Another day"), () => {
+                date.hidden = false;
+                date.focus();
+                date.showPicker?.();
             });
-
-            const contentType = response.headers.get("content-type") || "";
-            let data = null;
-            try {
-                data = contentType.includes("application/json")
-                    ? await response.json()
-                    : await response.text();
-            } catch (parseError) {
-                data = null;
-            }
-
-            removeTypingIndicator();
-
-            if (data === null && !response.ok) {
-                throw new Error(`HTTP ${response.status}`);
-            }
-
-            return handleResponse(data);
-
-        } catch (error) {
-            removeTypingIndicator();
-            const isTimeout = error && error.name === "AbortError";
-            const msg = isTimeout ? t("timeoutError") : t("networkError");
-            appendErrorMessage(msg);
-            return "network_error";
-        } finally {
-            window.clearTimeout(timeoutId);
-            setBusy(false);
-            chatInput.focus();
+            const date = add(chips, "input");
+            date.type = "date";
+            date.hidden = true;
+            date.min = today();
+            date.ariaLabel = t("Dátum", "Date");
+            date.onchange = () => { if (date.value) submit(date.value); };
         }
-    }
-
-    // AI chat (folyószöveges) útvonal — VÁLTOZATLAN request-alak, a MEGLÉVŐ
-    // AI webhookra megy (CHAT_CONFIG.webhookUrl).
-    async function submitToBackend(text) {
-        return performBackendRequest(CHAT_CONFIG.webhookUrl, {
-            message: text,
-            restaurant_id: CHAT_CONFIG.restaurantId,
-            language: currentLanguage,
-            session_id: getSessionId(),
-            source: "website",
-            page_url: window.location.href,
-            timestamp: new Date().toISOString(),
-            history: loadHistory()
-        }, text);
-    }
-
-    // Manuális/online foglalás — determinisztikus, LLM-mentes útvonal:
-    // STRUKTURÁLT JSON-t küld (nincs "message" mező!) a direct-booking
-    // végpontra (CHAT_CONFIG.directBookingWebhookUrl — jelenleg TEST). A
-    // chat-buborékban/history-ban megjelenő szöveg (buildManualBookingMessage)
-    // KIZÁRÓLAG megjelenítési célú — a ténylegesen elküldött payload sosem
-    // tartalmaz szabad szöveget, ezért a backend LLM-értelmezés nélkül,
-    // determinisztikusan dolgozza fel.
-    async function submitManualBookingToBackend(values) {
-        const payload = {
-            restaurant_id: CHAT_CONFIG.restaurantId,
-            language: currentLanguage,
-            session_id: getSessionId(),
-            date: values.date,
-            time: values.time,
-            guests: Number(values.guests),
-            name: values.name.trim(),
-            phone: values.phone.trim(),
-            email: values.email.trim(),
-            notes: values.notes && values.notes.trim() ? values.notes.trim() : ""
-        };
-        const displayText = buildManualBookingMessage(values);
-        return performBackendRequest(CHAT_CONFIG.directBookingWebhookUrl, payload, displayText);
-    }
-
-    async function sendMessage() {
-        const text = chatInput.value.trim();
-        if (!text || isBusy) return;
-
-        chatInput.value = "";
-        autoResizeInput();
-
-        await submitToBackend(text);
-    }
-
-    /* ==================== INPUT UX ==================== */
-
-    function autoResizeInput() {
-        chatInput.style.height = "auto";
-        chatInput.style.height = Math.min(chatInput.scrollHeight, 100) + "px";
-    }
-
-    function initInputHandlers() {
-        chatInput.addEventListener("input", autoResizeInput);
-        chatInput.addEventListener("keydown", e => {
-            if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                sendMessage();
-            }
-        });
-        chatSendBtn.addEventListener("click", sendMessage);
-    }
-
-    /* ==================== INIT ==================== */
-
-    document.addEventListener("DOMContentLoaded", () => {
-        chatFab = document.getElementById("chatFab");
-        chatPanel = document.getElementById("chatPanel");
-        chatBody = document.getElementById("chatBody");
-        chatInput = document.getElementById("chatInput");
-        chatSendBtn = document.getElementById("chatSendBtn");
-        chatCloseBtn = document.getElementById("chatCloseBtn");
-        chatQuickActions = document.getElementById("chatQuickActions");
-        chatPrivacyNotice = document.getElementById("chatPrivacyNotice");
-        chatOnlineStatus = document.getElementById("chatOnlineStatus");
-        chatFabLabel = document.getElementById("chatFabLabel");
-        langButtons = document.querySelectorAll(".chat-lang-toggle button");
-
-        document.querySelectorAll("[data-open-chat]").forEach(el => {
-            el.addEventListener("click", openChat);
-        });
-        chatCloseBtn.addEventListener("click", closeChat);
-
-        // A chat saját, meglévő HU/EN gombjai (ha a felhasználó közvetlenül
-        // itt kattint) a KÖZÖS weboldal-nyelvi állapotot állítják be —
-        // nem egy elkülönült chat-only állapotot. Ez biztosítja, hogy a
-        // fejléc nyelvváltója és a chat saját váltója SOHA ne kerülhessen
-        // egymástól független állapotba (lásd js/i18n.js: SiteLanguage).
-        langButtons.forEach(btn => {
-            btn.addEventListener("click", () => {
-                if (window.SiteLanguage) {
-                    window.SiteLanguage.set(btn.dataset.lang);
+        if (key === "time") slots().forEach(chip);
+        if (key === "guests") {
+            for (let n = 1; n <= 6; n++) chip(String(n));
+            button(chips, t("Több", "More"), () => input.focus());
+        }
+        if (key === "notes") button(chips, t("Kihagyás", "Skip"), () => submit(""));
+        if (key === "review") {
+            const box = add(body, "div", "", "desk-sheet");
+            add(box, "b", t("Foglalás összegzése", "Booking summary"));
+            add(box, "p", [answers.date + " · " + answers.time + " · " + guestCount, answers.name, answers.email, answers.notes].filter(Boolean).join("\n"));
+            button(box, t("Megerősítem", "Confirm"), () => {
+                if (!slots().includes(answers.time)) {
+                    step = 0;
+                    error = ["Az időpont lejárt. Válasszon új napot.", "Time expired. Choose a new day."];
                 } else {
-                    setLanguage(btn.dataset.lang);
+                    try {
+                        const saved = editing ? demoBooking.update(answers) : demoBooking.create(answers);
+                        if (!saved) {
+                            error = locked;
+                            return render();
+                        }
+                        answers = {...saved};
+                    } catch {
+                        error = "storage";
+                        return render();
+                    }
+                    error = null;
+                    step++;
+                    delete answers.name;
+                    delete answers.email;
+                    delete answers.notes;
+
                 }
+                render();
+            }, "desk-primary");
+            button(box, t("Módosítok", "Edit"), () => {
+                step = 0;
+                input.value = answers.date;
+                render();
             });
-        });
-
-        // Ha a weboldal bármely más pontján (pl. a fejléc közös
-        // nyelvváltóján) megváltozik a nyelv, a chat AZONNAL kövesse —
-        // akkor is, ha a chat panel már nyitva van.
-        if (window.SiteLanguage) {
-            window.SiteLanguage.subscribe(lang => setLanguage(lang));
         }
-
-        setLanguage(currentLanguage);
-        initInputHandlers();
-    });
-})();
+        showError();
+        input.inputMode = key === "guests" ? "numeric" : key === "email" ? "email" : "text";
+        input.placeholder = key === "guests" ? t("Létszám (1–20)", "Guests (1–20)") : t("Írja meg válaszát…", "Type your reply…");
+        input.ariaLabel = prompts[step] || t("Üzenet", "Message");
+    }
+    function render() {
+        const titles = {
+            choose: t("Asztalfoglalás", "Table booking"), phone: t("Telefonos foglalás", "Book by phone"),
+            ai: t("AI asszisztens", "AI assistant"), modify: t("Foglalás módosítása", "Change booking"),
+            cancel: t("Lemondás", "Cancel booking"), hours: t("Nyitvatartás", "Opening hours")
+        };
+        panel.dataset.view = view;
+        get("#chatHeaderTitle").textContent = editing ? titles.modify : titles[view];
+        get(".desk-head small").textContent = t("DEMÓ", "DEMO");
+        back.hidden = view === "choose";
+        back.ariaLabel = t("Vissza", "Back");
+        close.ariaLabel = t("Bezárás", "Close");
+        get("#chatSendBtn").ariaLabel = t("Küldés", "Send");
+        for (const btn of panel.querySelectorAll(".desk-lang button")) {
+            btn.setAttribute("aria-pressed", String(btn.textContent.toLowerCase() === SiteLanguage.get()));
+        }
+        const footer = get(".desk-privacy");
+        footer.textContent = t("Demó – a foglalások csak ebben a böngészőben tárolódnak, valódi foglalás nem jön létre. ", "Demo – bookings are stored only in this browser. No real reservation is made. ");
+        add(footer, "a", t("Adatkezelés", "Privacy")).href = "privacy.html?lang=" + SiteLanguage.get();
+        form.hidden = view !== "ai" || step >= 6;
+        body.replaceChildren();
+        if (view === "choose") choose(titles);
+        else if (view === "phone") phone();
+        else if (view === "ai") conversation();
+        else manage();
+        if (!panel.contains(document.activeElement) || document.activeElement === back && back.hidden) body.focus();
+        body.scrollTop = view === "ai" ? body.scrollHeight : 0;
+    }
+    function open(event) {
+        event.preventDefault();
+        panel.showModal();
+        navigate(event.currentTarget.dataset.route || "choose");
+        body.focus();
+    }
+    for (const link of document.querySelectorAll('a[href="foglalas.html"], [data-route], #chatFab')) {
+        link.setAttribute("aria-haspopup", "dialog");
+        link.setAttribute("aria-controls", "chatPanel");
+        link.addEventListener("click", open);
+    }
+    document.querySelector(".booking-options")?.removeAttribute("hidden");
+    back.onclick = () => {
+        if (view === "ai" && steps[step] !== "done" && !confirm(t("Biztosan kilép a foglalásból?", "Are you sure you want to leave the booking?"))) return;
+        navigate("choose");
+    };
+    close.onclick = () => panel.close();
+    panel.onclose = () => {
+        answers = lookup = record = null;
+        input.value = "";
+        body.replaceChildren();
+        panel.querySelector(".desk-outgoing")?.remove();
+        if (document.activeElement === document.body) document.getElementById("hamburgerBtn")?.focus();
+    };
+    form.onsubmit = event => {
+        event.preventDefault();
+        submit(input.value);
+    };
+    for (const btn of panel.querySelectorAll(".desk-lang button")) btn.onclick = () => SiteLanguage.set(btn.textContent.toLowerCase());
+    function localize() {
+        if (fab) {
+            fab.ariaLabel = t("Chat megnyitása", "Open chat");
+            if (fab.classList.contains("manage-chat")) document.getElementById("chatFabLabel").textContent = fab.ariaLabel;
+        }
+        if (panel.open) render();
+    }
+    SiteLanguage.subscribe(localize);
+    localize();
+});

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'">
+<title data-hu="Asztalfoglalás · Lasszó Ranch demó" data-en="Book a table · Lasszó Ranch demo">Asztalfoglalás · Lasszó Ranch demó</title>
+<meta name="description" content="Próbálja ki az asztalfoglalást kitalált adatokkal. Valódi foglalás nem történik." data-hu="Próbálja ki az asztalfoglalást kitalált adatokkal. Valódi foglalás nem történik." data-en="Try a table booking with fictional details. No real reservation is made.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Asztalfoglalás · Lasszó Ranch demó">
+<meta property="og:description" content="Próbálja ki az asztalfoglalást kitalált adatokkal. Valódi foglalás nem történik.">
+<meta property="og:site_name" content="Lasszó Ranch demó">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:image" content="etterem-belso.webp">
+<meta property="og:image:alt" content="Lasszó Ranch – terített asztalok">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="ranch.css">
+<link rel="stylesheet" href="css/texas-ranch.css">
+<link rel="stylesheet" href="css/demo.css">
+<link rel="stylesheet" href="css/foglalas.css">
+</head>
+<body>
+<aside id="demoBar">
+    <div class="demo-bar-copy">
+        <p data-copy-en="Demo – bookings are stored only in this browser. No real reservation is made.">Demó – a foglalások csak ebben a böngészőben tárolódnak, valódi foglalás nem jön létre.</p>
+        <a class="demo-home-link" href="https://sandigital.hu/" data-copy-en="← Back to main site">← Vissza a főoldalra</a>
+    </div>
+    <button id="dismissDemo" type="button" aria-label="Demójelzés bezárása">×</button>
+</aside>
+
+<a class="skip-link" href="#main" data-i18n="skipLink">Ugrás a tartalomhoz</a>
+
+
+<header class="site-header solid" id="siteHeader">
+    <div class="container">
+        <a href="index.html#top" class="brand">
+            <span class="brand-mark" aria-hidden="true">LR</span>
+            <span>Lasszó Ranch</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Fő navigáció" data-i18n-aria-label="mainNavAria">
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#top" data-i18n="navHome">Kezdőlap</a></li>
+                <li><a href="index.html#about" data-i18n="navAbout">Rólunk</a></li>
+                <li><a href="index.html#menu" data-i18n="navMenu">Étlap</a></li>
+                <li><a href="index.html#gallery" data-i18n="navGallery">Galéria</a></li>
+                <li><a href="index.html#contact" data-i18n="navContact">Kapcsolat</a></li>
+                <li class="nav-cta-mobile">
+                    <a href="foglalas.html" class="btn btn-primary btn-block" data-i18n="navBookCta">Asztalfoglalás</a>
+                </li>
+            </ul>
+
+
+            <div class="site-lang-toggle" id="siteLangToggle" role="group" aria-label="Nyelv választás / Language selection">
+                <button type="button" data-site-lang="hu" aria-pressed="false">HU</button>
+                <button type="button" data-site-lang="en" aria-pressed="false">EN</button>
+            </div>
+
+            <a href="foglalas.html" class="btn btn-secondary nav-cta" data-i18n="navBookCta">Asztalfoglalás</a>
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menü megnyitása" data-i18n-aria-label="hamburgerAria" aria-expanded="false" aria-controls="navLinks">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </div>
+</header>
+
+
+<main id="main" class="reservations">
+    <div class="reservation-banner">
+        <p class="kicker">Lasszó Ranch &nbsp; ◆ &nbsp; Budakalász</p>
+        <h1 data-en="Book a table">Asztalfoglalás</h1>
+        <p data-en="Choose your date and join us for a taste of traditional Hungarian cooking.">Válasszon időpontot, és kóstolja meg nálunk a magyar konyha kedvenceit.</p>
+        <p class="booking-options" hidden>
+            <span data-en="Would you prefer to book">Inkább</span>
+            <button data-route="phone" data-en="by phone">telefonon</button>
+            <span data-en="or">vagy</span>
+            <button data-route="date" data-en="with the AI assistant">AI asszisztenssel</button><span data-en="?"> foglalna?</span>
+        </p>
+    </div>
+    <div class="reservation-layout">
+        <div class="paper" id="reservation">
+            <form id="reserve" autocomplete="off" novalidate>
+                <fieldset id="fields" disabled>
+                    <legend data-en="Reservation details">A foglalás adatai</legend>
+                    <p class="demo-note" data-en="Please enter fictional details only.">Kérjük, csak kitalált adatokat adjon meg!</p>
+                    <div class="pair schedule">
+                        <div>
+                            <label for="date" data-en="Date">Dátum</label>
+                            <input id="date" name="date" type="date" required aria-describedby="dateError">
+                            <small id="dateError"></small>
+                        </div>
+                        <div>
+                            <label for="time" data-en="Arrival time">Időpont</label>
+                            <button type="button" id="time" aria-controls="slots" aria-expanded="true" aria-describedby="timeError"></button>
+                            <small id="timeError"></small>
+                        </div>
+                    </div>
+                    <fieldset id="slots">
+                        <legend class="visually-hidden" data-en="Choose an arrival time">Érkezési idő kiválasztása</legend>
+                        <div id="chips"></div>
+                    </fieldset>
+                    <div class="party">
+                        <label for="guests" data-en="Guests">Létszám</label>
+                        <div class="stepper">
+                            <button type="button" id="minus" aria-label="Egy fővel kevesebb">−</button>
+                            <input type="number" id="guests" name="guests" min="1" max="20" value="2" readonly>
+                            <button type="button" id="plus" aria-label="Egy fővel több">+</button>
+                        </div>
+                    </div>
+                    <h2 data-en="Contact details">Elérhetőségek</h2>
+                    <label for="name" data-en="Full name">Teljes név</label>
+                    <input id="name" name="name" autocomplete="off" required placeholder="Demó Vendég" data-example="Demo Guest" aria-describedby="nameError">
+                    <small id="nameError"></small>
+                    <div class="pair">
+                        <div>
+                            <label for="phone" data-en="Phone number">Telefonszám</label>
+                            <input id="phone" name="phone" type="tel" autocomplete="off" placeholder="[telefonszám]" data-example="[phone number]" aria-describedby="phoneError">
+                            <small id="phoneError"></small>
+                        </div>
+                        <div>
+                            <label for="email" data-en="Email address">E-mail-cím</label>
+                            <input id="email" name="email" type="email" autocomplete="off" placeholder="demo@example.com" required aria-describedby="emailError">
+                            <small id="emailError"></small>
+                        </div>
+                    </div>
+                    <label for="notes" data-en="Special requests (optional)">Megjegyzés (opcionális)</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Például születésnap, gyerekszék…" data-example="Birthday, high chair…"></textarea>
+                    <div class="consent">
+                        <input type="checkbox" id="consent" required aria-describedby="consentError">
+                        <label for="consent"><span data-en="I have read the">Elolvastam az</span> <a id="privacy" href="privacy.html" target="_blank" rel="noopener" data-en="privacy notice">adatkezelési tájékoztatót</a>.</label>
+                    </div>
+                    <small id="consentError"></small>
+                    <p class="demo-note" data-en="Demo – bookings are stored only in this browser. No real reservation is made.">Demó – a foglalások csak ebben a böngészőben tárolódnak, valódi foglalás nem jön létre.</p>
+                    <button id="submitBooking" type="submit"></button>
+                </fieldset>
+                <p id="saveError" role="alert"></p>
+            </form>
+            <div id="confirmation" hidden tabindex="-1">
+                <span class="seal" aria-hidden="true">✓</span>
+                <h2 id="confirmationTitle">Sikeres próbafoglalás</h2>
+                <p class="demo-note" data-en="Demo – bookings are stored only in this browser. No real reservation is made.">Demó – a foglalások csak ebben a böngészőben tárolódnak, valódi foglalás nem jön létre.</p>
+                <div id="code"></div>
+                <dl id="summary"></dl>
+                <a href="index.html" data-en="Back to demo">Vissza a demóhoz</a>
+            </div>
+        </div>
+        <aside class="paper details">
+            <h2 data-en="Plan your visit">Hasznos tudnivalók</h2>
+            <h3 data-en="Opening hours">Nyitvatartás</h3>
+            <table id="hoursTable" data-i18n-aria-label="hoursHeading"></table>
+            <h3 data-en="Fictional location">Fiktív helyszín</h3>
+            <p>Budakalász</p>
+            <h3 data-en="Confirmation">Visszaigazolás</h3>
+            <p data-en="The preview appears immediately on this page. No email or text message is sent.">Az összegzés azonnal megjelenik ezen az oldalon. Nem küldünk e-mailt vagy SMS-t.</p>
+            <p class="manage"><span data-en="Already booked?">Már van foglalása?</span>
+                <button type="button" data-route="modify" data-en="Change or cancel">Módosítás vagy lemondás</button>
+            </p>
+            <button class="manage-chat" id="chatFab" data-open-chat aria-haspopup="dialog" aria-controls="chatPanel">
+                <span class="fab-icon" aria-hidden="true">💬</span>
+                <span id="chatFabLabel">Chat</span>
+            </button>
+        </aside>
+    </div>
+</main>
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-info">
+                <div class="footer-brand">Lasszó Ranch</div>
+                <p data-copy-en="Fictional restaurant · Budakalász">Fiktív étterem · Budakalász</p>
+            </div>
+            <nav class="footer-col footer-navigation" aria-label="Navigáció" data-i18n-aria-label="footerNavHeading">
+                <ul>
+                    <li><a href="index.html#top" data-i18n="navHome">Kezdőlap</a></li>
+                    <li><a href="index.html#about" data-i18n="navAbout">Rólunk</a></li>
+                    <li><a href="index.html#menu" data-i18n="navMenu">Étlap</a></li>
+                    <li><a href="index.html#gallery" data-i18n="navGallery">Galéria</a></li>
+                    <li><a href="index.html#contact" data-i18n="navContact">Kapcsolat</a></li>
+                    <li><a href="foglalas.html" data-i18n="navBookCta">Asztalfoglalás</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <p class="demo-credit" data-copy-en="Demo website – created by Sandigital-Network Kft.">Demó oldal – készítette: Sandigital-Network Kft.</p>
+        <div class="footer-bottom">
+            <span>&copy; <span id="year"></span> <span data-i18n="footerCopyright">Lasszó Ranch.</span></span>
+            <div class="footer-legal">
+                <a href="privacy.html" id="footerPrivacyLink" data-i18n="footerPrivacyLink">Adatkezelési tájékoztató</a>
+                <a href="impresszum.html" id="footerImpressumLink" data-i18n="footerImpressumLink">Impresszum</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+
+
+
+
+<script src="js/site.js"></script>
+<script src="js/chatbot.js"></script>
+<script src="js/foglalas.js"></script>
+</body>
+</html>
