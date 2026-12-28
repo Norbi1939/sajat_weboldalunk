@@ -54,7 +54,6 @@
 
 
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
 
 
 
@@ -62,7 +61,6 @@
 
 
 
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 
 
@@ -70,7 +68,9 @@
 
 
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;1,400&family=Italianno&display=swap" rel="stylesheet">
+
+
+
 
 
 
@@ -86,7 +86,7 @@
 
 
 
-    :root{--cream:#f3eee5;--paper:#faf7f1;--ink:#211d19;--muted:#756e66;--wine:#74262c;--wine-dark:#54191e;--olive:#4c5540;--gold:#c1a174;--serif:"Lora",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--script:"Italianno",cursive}
+    :root{--cream:#f3eee5;--paper:#faf7f1;--ink:#211d19;--muted:#69625b;--wine:#74262c;--wine-dark:#54191e;--olive:#4c5540;--gold:#c1a174;--serif:"Lora",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--script:"Italianno",cursive}
 
 
 
@@ -247,6 +247,10 @@
 
 
     .table-scroll td{color:var(--muted)}.table-scroll td strong{color:var(--ink)}
+    @media(max-width:600px){
+      .table-scroll table{min-width:0;table-layout:fixed;overflow-wrap:anywhere}
+      .table-scroll th,.table-scroll td{padding:12px 6px}
+    }
 
 
 
@@ -904,23 +908,65 @@
 
 
 
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Adatvédelem — FORNERIVA">
+<meta property="og:description" content="A FORNERIVA weboldal adatkezelési és sütibeállítási információi.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Adatvédelem — FORNERIVA">
+<meta name="twitter:description" content="A FORNERIVA weboldal adatkezelési és sütibeállítási információi.">
+<!-- KITÖLTENDŐ: az étterem domainje -> <link rel="canonical" href="https://DOMAIN/adatvedelem.html"> -->
+<!-- KITÖLTENDŐ: az étterem domainje -> <meta property="og:url" content="https://DOMAIN/adatvedelem.html"> -->
+<!-- KITÖLTENDŐ: az étterem domainje -> <meta property="og:image" content="https://DOMAIN/og-image.jpg"> -->
+<!-- KITÖLTENDŐ: az étterem domainje -> <meta name="twitter:image" content="https://DOMAIN/og-image.jpg"> -->
+<style>
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 400;src: url(dm-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 400;src: url(dm-sans-latin-400-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 500;src: url(dm-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 500;src: url(dm-sans-latin-500-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 600;src: url(dm-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 600;src: url(dm-sans-latin-600-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 700;src: url(dm-sans-latin-ext-700-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 700;src: url(dm-sans-latin-700-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'Lora';font-style: normal;font-display: swap;font-weight: 400;src: url(lora-latin-ext-400-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'Lora';font-style: normal;font-display: swap;font-weight: 400;src: url(lora-latin-400-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'Lora';font-style: italic;font-display: swap;font-weight: 400;src: url(lora-latin-ext-400-italic.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'Lora';font-style: italic;font-display: swap;font-weight: 400;src: url(lora-latin-400-italic.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'Italianno';font-style: normal;font-display: swap;font-weight: 400;src: url(italianno-latin-ext-400-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'Italianno';font-style: normal;font-display: swap;font-weight: 400;src: url(italianno-latin-400-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+.kitoltendo{display:inline-block;padding:.12em .6em;border:1px dashed currentColor;border-radius:4px;background:rgba(193,161,116,.14);color:var(--wine);font-family:var(--sans);font-size:.82em;font-weight:600;font-style:normal;letter-spacing:.02em;line-height:1.5;text-transform:none;vertical-align:middle;white-space:normal}
+.kitoltendo::before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.125em;background-color:currentColor;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221em%22%20height%3D%221em%22%20style%3D%22vertical-align%3A-.125em%3Bflex%3Anone%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Cpath%20d%3D%22M3%2021l1-5L17%203l4%204L8%2020ZM14%206l4%204%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221em%22%20height%3D%221em%22%20style%3D%22vertical-align%3A-.125em%3Bflex%3Anone%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Cpath%20d%3D%22M3%2021l1-5L17%203l4%204L8%2020ZM14%206l4%204%22/%3E%3C/svg%3E");-webkit-mask-size:contain;mask-size:contain;margin-right:.25em;opacity:.7}
+.kitoltendo--light{color:#e7caa3;background:rgba(231,202,163,.1)}
+.kitoltendo{max-width:100%;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.fact .kitoltendo,.contact-card .kitoltendo{margin-top:6px;color:var(--wine);font:600 .82rem/1.5 var(--sans);letter-spacing:.02em;text-transform:none}.contact-card .kitoltendo--light{color:#e7caa3}
+.hero-index{color:#e7caa3}.contents a,.compact-nav a,.block a{min-height:44px}.block a{display:inline-flex;align-items:center;max-width:100%}
+.brand{min-height:44px}
+</style>
+<!-- DEMÓ: noindex, hogy a fiktív étterem ne jelenjen meg valódiként a Google-ben. Valódi ügyfélnél töröld. -->
+<meta name="robots" content="noindex, follow">
+<style>
+.demo-strip{padding:10px 16px;text-align:center;border-top:1px solid rgba(116,38,44,.18);background:#f3eee5;color:#51483f;font:400 .75rem/1.65 "DM Sans",sans-serif;overflow-wrap:anywhere}
+.demo-strip a{display:inline;padding:0;background:none;color:#74262c;font:inherit;font-weight:600;text-decoration:none;cursor:default}
+.demo-strip a[href]{cursor:pointer;text-decoration:underline}
+.demo-strip .kitoltendo{font-size:.72rem;margin:2px 4px}
+</style>
+
+<style>
+.demo-banner{position:relative;z-index:120;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 18px;min-height:48px;padding:7px 16px;border-bottom:1px solid rgba(116,38,44,.18);background:#f3eee5;color:#51483f;text-align:center;font:400 .72rem/1.35 "DM Sans",sans-serif}
+.demo-banner a{color:#74262c;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.hero p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){.demo-banner{min-height:48px;flex-direction:column;gap:2px;padding:6px 12px;font-size:.75rem;line-height:1.3}}
+</style>
 </head>
 
-
-
-
-
-
-
 <body>
+  <aside class="demo-banner" aria-label="Felső bemutató jelzés"><span>Bemutató oldal – a FORNERIVA fiktív étterem</span><a href="https://sandigital.hu">← Vissza a Sandigital-Network Kft. oldalára</a></aside>
 
-
-
-
-
-
-
-  <header class="topbar"><div class="shell topbar-inner"><a class="brand" href="index.html" aria-label="FORNERIVA főoldal">FORNERIVA<small>Pizza &amp; Fuoco</small></a><a class="back-link" href="index.html"><span aria-hidden="true">←</span> Vissza a főoldalra</a></div></header>
+  <header class="topbar"><div class="shell topbar-inner"><a class="brand" href="index.html" aria-description="Főoldal">FORNERIVA<small>Pizza &amp; Fuoco</small></a><a class="back-link" href="index.html"><span aria-hidden="true"><svg width="1em" height="1em" style="vertical-align:-.125em;flex:none" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12H3m8-8-8 8 8 8"/></svg></span> Vissza a főoldalra</a></div></header>
 
 
 
@@ -936,15 +982,7 @@
 
 
 
-    <section class="hero"><div class="shell hero-inner"><span class="eyebrow">FORNERIVA · Információ</span><h1>Adat<em>védelem.</em></h1><p>Átláthatóan leírjuk, hogyan működik jelenleg a weboldal foglalási kérése és sütiválasztása.</p><span class="hero-index">01 / Az adataidról</span></div></section>
-
-
-
-
-
-
-
-    <div class="notice"><strong>Közzététel előtti tervezet.</strong> A [KITÖLTENDŐ] és [ELLENŐRIZENDŐ] részeket az üzemeltető tényleges adatai és folyamatai alapján ki kell tölteni vagy ellenőrizni, mielőtt ez az oldal nyilvánosan adatvédelmi tájékoztatóként használható.</div>
+    <section class="hero"><div class="shell hero-inner"><span class="eyebrow">FORNERIVA · Információ</span><h1>Adat<em>védelem.</em></h1><p>Ez egy minta adatvédelmi tájékoztató, amely azt mutatja be, hogyan nézne ki egy valódi étterem oldalán. A bemutató oldal üzemeltetőjére vonatkozó adatkezelési tájékoztató a <a href="https://sandigital.hu">sandigital.hu</a> oldalon érhető el.</p><span class="hero-index">01 / Az adataidról</span></div></section>
 
 
 
@@ -992,7 +1030,7 @@
 
 
 
-        <section class="block" id="controller"><span class="block-kicker">01 / Az adatkezelő</span><h2>Ki felel az adatokért?</h2><p>Az adatkezelő a FORNERIVA weboldalt üzemeltető vállalkozás. A pontos azonosító adatokat a közzététel előtt ki kell tölteni.</p>
+        <section class="block" id="controller"><span class="block-kicker">01 / Az étterem adatkezelője</span><h2>Ki felel az adatokért?</h2><p>A valódi étterem oldalán itt szerepelnének az adatkezelő adatai.</p>
 
 
 
@@ -1000,7 +1038,7 @@
 
 
 
-          <div class="fact-grid"><div class="fact"><strong>Név és cím</strong><span class="placeholder">[KITÖLTENDŐ: cégnév / egyéni vállalkozó neve, székhely vagy postacím]</span></div><div class="fact"><strong>Kapcsolattartás</strong><span>E-mail: <span class="placeholder">[KITÖLTENDŐ: végleges adatvédelmi kapcsolattartási e-mail-cím]</span></span></div></div>
+          <div class="fact-grid"><div class="fact"><strong>Az étterem adatkezelője</strong><span class="kitoltendo" data-kitoltendo="etterem-adatkezelo">[KITÖLTENDŐ: az étterem adatkezelőjének neve és címe]</span></div><div class="fact"><strong>Tárhelyszolgáltató</strong><span class="kitoltendo" data-kitoltendo="etterem-tarhelyszolgaltato">[KITÖLTENDŐ: az étterem tárhelyszolgáltatója]</span><span class="kitoltendo" data-kitoltendo="etterem-tarhely-kapcsolat">[KITÖLTENDŐ: a tárhelyszolgáltató elérhetősége]</span></div></div>
 
 
 
@@ -1008,7 +1046,7 @@
 
 
 
-          <p class="fill-line"><span class="placeholder">[KITÖLTENDŐ: adatvédelmi tisztviselő elérhetősége, ha kijelölése szükséges vagy történt.]</span></p>
+          <p class="fill-line"><span class="kitoltendo" data-kitoltendo="etterem-adatvedelmi-tisztviselo">[KITÖLTENDŐ: az étterem adatvédelmi tisztviselőjének adatai, ha szükséges]</span></p>
 
 
 
@@ -1024,7 +1062,7 @@
 
 
 
-        <section class="block" id="scope"><span class="block-kicker">02 / Milyen adatokat és miért?</span><h2>Az adatkezelések áttekintése.</h2><p>Az alábbi táblázat a kapott weboldalkódban látható működésből indul ki. Az üzemeltetőnek a tényleges technikai és üzleti folyamatok alapján kell véglegesítenie.</p>
+        <section class="block" id="scope"><span class="block-kicker">02 / Milyen adatokat és miért?</span><h2>Az adatkezelések áttekintése.</h2>
 
 
 
@@ -1032,7 +1070,7 @@
 
 
 
-          <div class="table-scroll"><table><thead><tr><th>Folyamat és adatok</th><th>Cél, jogalap és megőrzés</th></tr></thead><tbody>
+          <div class="table-scroll" role="region" aria-label="Adatkezelési folyamatok" tabindex="0"><table><thead><tr><th>Folyamat és adatok</th><th>Cél, jogalap és megőrzés</th></tr></thead><tbody>
 
 
 
@@ -1040,7 +1078,7 @@
 
 
 
-            <tr><td><strong>Foglalási kérés</strong><br>Név, telefonszám, dátum, időpont, létszám, opcionális megjegyzés.</td><td>A tervezett űrlap előre kitöltött e-mailt készít, amelyet a látogató küld el. <span class="placeholder">[ELLENŐRIZENDŐ: a végleges foglalási folyamat, az összegyűjtött adatok és a kérés célja.]</span><br><span class="placeholder">[KITÖLTENDŐ: pontos jogalap és megőrzési idő.]</span></td></tr>
+            <tr><td><strong>Foglalási kérés</strong><br>Név, telefonszám, dátum, időpont, létszám, opcionális megjegyzés.</td><td>A bemutató oldalon a foglalási űrlap nem küld adatot. A beírt adatok a böngésződben maradnak, amely a beállításaidtól függően később is felajánlhatja őket. Foglalás nem jön létre.</td></tr>
 
 
 
@@ -1048,7 +1086,7 @@
 
 
 
-            <tr><td><strong>Kapcsolatfelvétel és chat</strong><br>A látogató által megadott üzenet és az e-mailben szereplő kapcsolattartási adatok.</td><td>A főoldali chat jelenlegi kódja e-mailt állít össze; a levél elküldése a látogató döntése. <span class="placeholder">[ELLENŐRIZENDŐ: marad-e ez a működés, és lesz-e további kapcsolatfelvételi csatorna.]</span><br><span class="placeholder">[KITÖLTENDŐ: cél, pontos jogalap és megőrzési idő.]</span></td></tr>
+            <tr><td><strong>Kapcsolatfelvétel és chat</strong><br><span class="kitoltendo" data-kitoltendo="etterem-kapcsolat-adatok">[KITÖLTENDŐ: az étterem kapcsolatfelvételi csatornái és kezelt adatok]</span></td><td>A bemutató oldalon a chat nem küld és nem tárol üzenetet. A valódi étterem oldalán használt kapcsolatfelvételi csatornák és az azokhoz kapcsolódó adatkezelés: <span class="kitoltendo" data-kitoltendo="etterem-kapcsolat-adatkezeles">[KITÖLTENDŐ: az étterem kapcsolatfelvételi adatkezelése]</span></td></tr>
 
 
 
@@ -1056,7 +1094,7 @@
 
 
 
-            <tr><td><strong>Oldalmegtekintés</strong><br>Az oldalt kiszolgáló rendszerben esetleg keletkező technikai naplóadatok.</td><td><span class="placeholder">[ELLENŐRIZENDŐ: tárhelyszolgáltató, naplózott adatok, cél, jogalap és megőrzés.]</span></td></tr>
+            <tr><td><strong>Oldalmegtekintés</strong><br>Az oldalt kiszolgáló rendszerben esetleg keletkező technikai naplóadatok.</td><td><span class="kitoltendo" data-kitoltendo="etterem-naplozas">[KITÖLTENDŐ: az étterem naplózási adatai, célja, jogalapja és megőrzési ideje]</span></td></tr>
 
 
 
@@ -1064,7 +1102,7 @@
 
 
 
-            <tr><td><strong>Sütiválasztás</strong><br>Elfogadás vagy elutasítás a böngésző helyi tárhelyében.</td><td>A döntés megjegyzése és módosíthatósága. A kód a <code>forneriva_cookie_choice_v2</code> kulcsot használja. <span class="placeholder">[ELLENŐRIZENDŐ: a végleges oldalon használt tárolási kulcs és működés.]</span><br><span class="placeholder">[KITÖLTENDŐ: jogalap és pontos tárolási szabály.]</span></td></tr>
+            <tr><td><strong>Sütiválasztás</strong><br>Elfogadás vagy elutasítás a böngésző helyi tárhelyében.</td><td>A döntésed megjegyzéséhez a böngésző helyi tárhelyén (<code>localStorage</code>) mentjük a választásodat a <code>forneriva_cookie_choice_v2</code> kulccsal. A bejegyzés nem jár le.<br>A mentett választás alapján a főoldal nem kérdez rá újra a beállításra. Egyik választás sem kapcsol be analitikát vagy reklámcélú követést.</td></tr>
 
 
 
@@ -1080,7 +1118,7 @@
 
 
 
-          <p>A jelenlegi foglalási űrlapon a név, telefonszám, dátum, időpont és létszám kötelező mező; a megjegyzés nem kötelező. Az e-mail tényleges elküldése külön lépés. <span class="placeholder">[ELLENŐRIZENDŐ: a végleges űrlap mezői, a kötelező adatszolgáltatás és az elmaradás következményei.]</span></p>
+          <p>A jelenlegi foglalási űrlapon a név, telefonszám, dátum, időpont és létszám kötelező mező; a megjegyzés nem kötelező.</p>
 
 
 
@@ -1096,7 +1134,7 @@
 
 
 
-        <section class="block" id="recipients"><span class="block-kicker">03 / Címzettek és továbbítás</span><h2>Kik férhetnek hozzá?</h2><p>A foglalási levelek az üzemeltető e-mail-rendszerében érkezhetnek meg. A jelenlegi kód Google Fonts betűtípusokat kér le, és külső oldalakra mutató linkeket tartalmaz. <span class="placeholder">[ELLENŐRIZENDŐ: a végleges oldal külső erőforrásai és az azokkal kapcsolatos adatáramlás.]</span> A tényleges tárhely-, levelező- és egyéb szolgáltatókat, valamint az esetleges EU/EGT-n kívüli adattovábbítást ellenőrizni kell.</p><p class="placeholder">[KITÖLTENDŐ: címzettek vagy címzetti kategóriák; adatfeldolgozók neve; harmadik országbeli továbbítás és annak megfelelő garanciái, ha van ilyen.]</p></section>
+        <section class="block" id="recipients"><span class="block-kicker">03 / Címzettek és továbbítás</span><h2>Kik férhetnek hozzá?</h2><p>Az étterem adatkezelője által igénybe vett adatfeldolgozók és címzettek: <span class="kitoltendo" data-kitoltendo="etterem-adatfeldolgozok">[KITÖLTENDŐ: az étterem adatfeldolgozói és címzettjei]</span></p><p>Ez a bemutató oldal nem tölt be külső szolgáltatást. A betűtípusokat helyben tároljuk. Külső weboldal csak a megfelelő linkre kattintva nyílik meg.</p><p>A tárhelyszolgáltató és az esetleges adattovábbítás részletei: <span class="kitoltendo" data-kitoltendo="etterem-tarhely-adattovabbitas">[KITÖLTENDŐ: az étterem tárhelyszolgáltatója és az adattovábbítás részletei]</span></p></section>
 
 
 
@@ -1104,7 +1142,7 @@
 
 
 
-        <section class="block" id="retention"><span class="block-kicker">04 / Megőrzés és védelem</span><h2>Meddig maradnak meg az adatok?</h2><p>A foglalási és kapcsolattartási levelek megőrzése az üzemeltető tényleges folyamatától függ. A helyi sütiválasztást a böngésző tárolja addig, amíg a felhasználó vagy a weboldal nem módosítja vagy törli azt.</p><p class="placeholder">[KITÖLTENDŐ: folyamatonként pontos megőrzési idő vagy annak meghatározási szempontjai; tényleges technikai és szervezési védelmi intézkedések.]</p></section>
+        <section class="block" id="retention"><span class="block-kicker">04 / Megőrzés és védelem</span><h2>Meddig maradnak meg az adatok?</h2><p>Az éttermi adatkezelések megőrzési ideje: <span class="kitoltendo" data-kitoltendo="etterem-megorzes">[KITÖLTENDŐ: az étterem adatmegőrzési ideje]</span> A sütiválasztásod a böngésződben marad, amíg nem törlöd.</p><p>A bemutató oldalon a foglalási űrlap és a chat nem küld adatot, a sütiválasztás pedig csak a böngésző helyi tárhelyén mentődik.</p></section>
 
 
 
@@ -1112,7 +1150,7 @@
 
 
 
-        <section class="block" id="cookies"><span class="block-kicker">05 / Sütik és helyi tárhely</span><h2>A te választásod.</h2><p>A kapott weboldalkódban a döntés megjegyzése látható. <span class="placeholder">[ELLENŐRIZENDŐ: a végleges oldalon alkalmazott analitikai, marketing és egyéb opcionális technológiák, valamint a hozzájárulás tényleges hatása.]</span> Ha később ilyen szolgáltatás kerül az oldalra, a tájékoztatót és a választó működését a tényleges használathoz kell igazítani.</p><p>A döntésedet itt is módosíthatod, ha az oldalak azonos webhelyen futnak:</p><div class="cookie-controls" role="group" aria-label="Sütiválasztás"><button id="cookieReject" type="button">Csak szükséges</button><button id="cookieAccept" type="button">Elfogadom</button></div><p class="cookie-state" id="cookieState" aria-live="polite"></p><p class="placeholder">[KITÖLTENDŐ: minden tényleges süti és hasonló technológia neve, szolgáltatója, célja és élettartama; a döntés megőrzésének és visszavonásának módja.]</p></section>
+        <section class="block" id="cookies"><span class="block-kicker">05 / Sütik és helyi tárhely</span><h2>A te választásod.</h2><p>A demó nem használ sütiket, látogatottságmérést vagy reklámcélú követést. A böngésződ helyi tárhelyén kizárólag a sütiválasztásodat mentjük, hogy megjegyezzük a döntésedet.</p><p>A döntésedet az alábbi gombokkal módosíthatod. A mentett választást a böngésződben a webhely adatainak törlésével távolíthatod el.</p><div class="cookie-controls" role="group" aria-label="Sütiválasztás"><button id="cookieReject" type="button">Csak szükséges</button><button id="cookieAccept" type="button">Elfogadom</button></div><p class="cookie-state" id="cookieState" aria-live="polite"></p></section>
 
 
 
@@ -1120,7 +1158,7 @@
 
 
 
-        <section class="block" id="rights"><span class="block-kicker">06 / Érintetti jogok</span><h2>Mit kérhetsz?</h2><p>A körülményektől és az adott adatkezelés jogalapjától függően kérhetsz tájékoztatást és hozzáférést, helyesbítést, törlést, korlátozást vagy adathordozhatóságot, valamint tiltakozhatsz egyes adatkezelések ellen. A hozzájárulásodat – ahol az a jogalap – visszavonhatod. Ezek a jogok nem minden helyzetben feltétel nélkül gyakorolhatók.</p><p>Kérelmedet az adatkezelő elérhetőségére küldheted. <span class="placeholder">[KITÖLTENDŐ: joggyakorláshoz használható végleges kapcsolattartási cím és az esetleges automatizált döntéshozatal / profilalkotás ténye vagy hiánya.]</span></p></section>
+        <section class="block" id="rights"><span class="block-kicker">06 / Érintetti jogok</span><h2>Mit kérhetsz?</h2><p>A körülményektől és az adott adatkezelés jogalapjától függően kérhetsz tájékoztatást és hozzáférést, helyesbítést, törlést, korlátozást vagy adathordozhatóságot, valamint tiltakozhatsz egyes adatkezelések ellen. A hozzájárulásodat – ahol az a jogalap – visszavonhatod. Ezek a jogok nem minden helyzetben feltétel nélkül gyakorolhatók.</p><p>A kérelmedet az étterem következő adatvédelmi kapcsolattartási módján nyújthatod be: <span class="kitoltendo" data-kitoltendo="etterem-adatvedelmi-kapcsolat">[KITÖLTENDŐ: az étterem adatvédelmi kapcsolattartási módja]</span>. Automatizált döntéshozatal és profilalkotás: <span class="kitoltendo" data-kitoltendo="etterem-automatizalt-dontes">[KITÖLTENDŐ: az étterem automatizált döntéshozatali gyakorlata]</span></p></section>
 
 
 
@@ -1128,7 +1166,7 @@
 
 
 
-        <section class="block" id="complaint"><span class="block-kicker">07 / Panasz és jogorvoslat</span><h2>Ha nem értesz egyet.</h2><p>Adatkezeléssel kapcsolatos panasszal a felügyeleti hatósághoz is fordulhatsz. Magyarországon ez a <a href="https://www.naih.hu/adatkezeles-erintettjekent-fordulok-a-hatosaghoz" target="_blank" rel="noopener noreferrer">Nemzeti Adatvédelmi és Információszabadság Hatóság</a> (NAIH). <span class="placeholder">[KITÖLTENDŐ: a bírósági jogorvoslat pontos tájékoztatása és a felügyeleti hatóság végleges elérhetőségei.]</span></p></section>
+        <section class="block" id="complaint"><span class="block-kicker">07 / Panasz és jogorvoslat</span><h2>Ha nem értesz egyet.</h2><p>Adatkezeléssel kapcsolatos panasszal a felügyeleti hatósághoz is fordulhatsz. Magyarországon ez a <a href="https://www.naih.hu/adatkezeles-erintettjekent-fordulok-a-hatosaghoz" target="_blank" rel="noopener noreferrer">Nemzeti Adatvédelmi és Információszabadság Hatóság</a> (NAIH). </p><p>A hatóság elérhetőségei: <a href="https://www.naih.hu">naih.hu</a></p><p>Bírósághoz is fordulhatsz. A pert választásod szerint a lakóhelyed vagy tartózkodási helyed szerinti törvényszék előtt is megindíthatod.</p></section>
 
 
 
@@ -1136,7 +1174,7 @@
 
 
 
-        <section class="block" id="updates"><span class="block-kicker">08 / Hatály és változások</span><h2>Naprakész információ.</h2><p>Az adatkezelés vagy a weboldal működésének változásakor ezt a tájékoztatót is frissíteni kell.</p><p class="placeholder">[KITÖLTENDŐ: hatálybalépés és utolsó frissítés dátuma, verziószám és a változások közzétételének módja.]</p>
+        <section class="block" id="updates"><span class="block-kicker">08 / Hatály és változások</span><h2>Naprakész információ.</h2><p>Ha változik az adatkezelés vagy a weboldal működése, frissítjük a tájékoztatót.</p><p><span class="kitoltendo" data-kitoltendo="adatvedelem-hatalybalepes">[KITÖLTENDŐ: az étterem tájékoztatójának hatálybalépési dátuma]</span> <span class="kitoltendo" data-kitoltendo="adatvedelem-verzio">[KITÖLTENDŐ: az étterem tájékoztatójának verziószáma]</span> <span class="kitoltendo" data-kitoltendo="adatvedelem-frissites">[KITÖLTENDŐ: az étterem tájékoztatójának utolsó frissítési dátuma]</span></p><p>A módosított tájékoztatót ezen az oldalon tesszük közzé.</p>
 
 
 
@@ -1144,7 +1182,7 @@
 
 
 
-          <div class="contact-card"><span>Kérdésed van?</span><h3>Írj nekünk.</h3><p>A véglegesített adatkezelői kapcsolattartási címen kérdezhetsz az adataidról.</p><span class="placeholder">[KITÖLTENDŐ: végleges adatvédelmi e-mail-cím; jóváhagyás után kattintható e-mail-link]</span></div>
+          <div class="contact-card"><span>Kérdésed van?</span><h3>Kapcsolat.</h3><p>Az étterem adatvédelmi kapcsolattartási módja:</p><span class="kitoltendo kitoltendo--light" data-kitoltendo="etterem-adatvedelmi-kapcsolat">[KITÖLTENDŐ: az étterem adatvédelmi kapcsolattartási módja]</span></div>
 
 
 
@@ -1184,7 +1222,8 @@
 
 
 
-  <footer><div class="shell footer-inner"><a class="back-link" href="index.html">Vissza a főoldalra ↗</a><span>© 2026 FORNERIVA · Pizza &amp; Fuoco</span></div></footer>
+  <footer><div class="shell footer-inner"><a class="back-link" href="index.html">Vissza a főoldalra <svg width="1em" height="1em" style="vertical-align:-.125em;flex:none" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a><span>© <span id="year"></span> FORNERIVA · Pizza &amp; Fuoco</span></div></footer>
+<aside class="demo-strip" aria-label="Alsó bemutató jelzés">Bemutató weboldal · A FORNERIVA fiktív étterem. Készítette: <a href="https://sandigital.hu">Sandigital-Network Kft.</a></aside>
 
 
 
@@ -1193,6 +1232,7 @@
 
 
   <script>
+    document.getElementById('year').textContent=new Date().getFullYear();
 
 
 
@@ -1397,7 +1437,7 @@
       compactFrame.classList.toggle('is-visible',showCompact);
       compactNav.setAttribute('aria-hidden',String(!showCompact));
       compactNav.inert=!showCompact;
-      const boundary=sectionOffset();
+      const boundary=Math.max(sectionOffset(),parseFloat(getComputedStyle(sections[0]).scrollMarginTop)||0)+7;
       const tops=sections.map(section=>section.getBoundingClientRect().top);
       let next=0;
       tops.forEach((top,index)=>{if(top<=boundary)next=index});

@@ -38,7 +38,7 @@
 
 
 
-  <meta name="description" content="Asztalfoglalás a FORNERIVA pizzériába. Válassz időpontot, és küldd el a foglalási igényedet.">
+  <meta name="description" content="Asztalfoglalási felület bemutatója – a FORNERIVA fiktív étterem demóoldala.">
 
 
 
@@ -54,7 +54,6 @@
 
 
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
 
 
 
@@ -62,7 +61,6 @@
 
 
 
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
 
 
@@ -70,7 +68,9 @@
 
 
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;1,400&family=Italianno&display=swap" rel="stylesheet">
+
+
+
 
 
 
@@ -86,7 +86,7 @@
 
 
 
-    :root { --cream:#f3eee5; --paper:#faf7f1; --ink:#211d19; --muted:#756e66; --wine:#74262c; --wine-dark:#54191e; --olive:#4c5540; --gold:#c1a174; --serif:"Lora",Georgia,serif; --sans:"DM Sans",Arial,sans-serif; --script:"Italianno",cursive; }
+    :root { --cream:#f3eee5; --paper:#faf7f1; --ink:#211d19; --muted:#69625b; --wine:#74262c; --wine-dark:#54191e; --olive:#4c5540; --gold:#c1a174; --serif:"Lora",Georgia,serif; --sans:"DM Sans",Arial,sans-serif; --script:"Italianno",cursive; }
 
 
 
@@ -310,6 +310,8 @@
 
 
 
+    .booking-demo { margin:0; padding:16px 20px; background:var(--wine); color:var(--paper); font-weight:600; line-height:1.55; }
+    .booking-privacy { display:inline-block; margin-top:20px; color:var(--wine); text-decoration:underline; }
     .form-card { background:var(--paper); padding:clamp(28px,4.5vw,64px); box-shadow:0 25px 60px rgba(33,29,25,.13); border-top:5px solid var(--wine); }
 
 
@@ -406,7 +408,7 @@
 
 
 
-    .field input::placeholder,.field textarea::placeholder { color:#9a9187; }
+    .field input::placeholder,.field textarea::placeholder { color:#69625b; }
 
 
 
@@ -661,23 +663,64 @@
 
 
 
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Asztalfoglalás — FORNERIVA">
+<meta property="og:description" content="Asztalfoglalási felület bemutatója – a FORNERIVA fiktív étterem demóoldala.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Asztalfoglalás — FORNERIVA">
+<meta name="twitter:description" content="Asztalfoglalási felület bemutatója – a FORNERIVA fiktív étterem demóoldala.">
+<!-- KITÖLTENDŐ: domain -> <link rel="canonical" href="https://DOMAIN/foglalas.html"> -->
+<!-- KITÖLTENDŐ: domain -> <meta property="og:url" content="https://DOMAIN/foglalas.html"> -->
+<!-- KITÖLTENDŐ: domain -> <meta property="og:image" content="https://DOMAIN/og-image.jpg"> -->
+<!-- KITÖLTENDŐ: domain -> <meta name="twitter:image" content="https://DOMAIN/og-image.jpg"> -->
+<style>
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 400;src: url(dm-sans-latin-ext-400-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 400;src: url(dm-sans-latin-400-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 500;src: url(dm-sans-latin-ext-500-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 500;src: url(dm-sans-latin-500-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 600;src: url(dm-sans-latin-ext-600-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 600;src: url(dm-sans-latin-600-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 700;src: url(dm-sans-latin-ext-700-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'DM Sans';font-style: normal;font-display: swap;font-weight: 700;src: url(dm-sans-latin-700-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'Lora';font-style: normal;font-display: swap;font-weight: 400;src: url(lora-latin-ext-400-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'Lora';font-style: normal;font-display: swap;font-weight: 400;src: url(lora-latin-400-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'Lora';font-style: italic;font-display: swap;font-weight: 400;src: url(lora-latin-ext-400-italic.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'Lora';font-style: italic;font-display: swap;font-weight: 400;src: url(lora-latin-400-italic.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face {font-family: 'Italianno';font-style: normal;font-display: swap;font-weight: 400;src: url(italianno-latin-ext-400-normal.woff2) format('woff2');unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face {font-family: 'Italianno';font-style: normal;font-display: swap;font-weight: 400;src: url(italianno-latin-400-normal.woff2) format('woff2');unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+.kitoltendo{display:inline-block;padding:.12em .6em;border:1px dashed currentColor;border-radius:4px;background:rgba(193,161,116,.14);color:var(--wine);font-family:var(--sans);font-size:.82em;font-weight:600;font-style:normal;letter-spacing:.02em;line-height:1.5;text-transform:none;vertical-align:middle;white-space:normal}
+.kitoltendo::before{content:"";display:inline-block;width:1em;height:1em;vertical-align:-.125em;background-color:currentColor;-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221em%22%20height%3D%221em%22%20style%3D%22vertical-align%3A-.125em%3Bflex%3Anone%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Cpath%20d%3D%22M3%2021l1-5L17%203l4%204L8%2020ZM14%206l4%204%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221em%22%20height%3D%221em%22%20style%3D%22vertical-align%3A-.125em%3Bflex%3Anone%22%20viewBox%3D%220%200%2024%2024%22%20stroke%3D%22currentColor%22%20fill%3D%22none%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%20focusable%3D%22false%22%3E%3Cpath%20d%3D%22M3%2021l1-5L17%203l4%204L8%2020ZM14%206l4%204%22/%3E%3C/svg%3E");-webkit-mask-size:contain;mask-size:contain;margin-right:.25em;opacity:.7}
+.kitoltendo--light{color:#e7caa3;background:rgba(231,202,163,.1)}
+.kitoltendo{max-width:100%;overflow-wrap:anywhere}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.detail strong .kitoltendo{color:var(--wine);font:600 .85rem/1.5 var(--sans);text-transform:none;letter-spacing:.02em}#bookingStatus:not(:empty){padding:16px;background:var(--cream);color:var(--wine)}#bookingPending{margin-top:16px}#mailNotice[hidden],#bookingPending[hidden]{display:none}
+.folio{color:#e7caa3}.form-topline span{color:#795a31}
+.brand{min-height:44px}
+</style>
+<!-- DEMÓ: noindex, hogy a fiktív étterem ne jelenjen meg valódiként a Google-ben. Valódi ügyfélnél töröld. -->
+<meta name="robots" content="noindex, follow">
+<style>
+.demo-strip{padding:10px 16px;text-align:center;border-top:1px solid rgba(116,38,44,.18);background:#f3eee5;color:#51483f;font:400 .75rem/1.65 "DM Sans",sans-serif;overflow-wrap:anywhere}
+.demo-strip a{display:inline;padding:0;background:none;color:#74262c;font:inherit;font-weight:600;text-decoration:none;cursor:default}
+.demo-strip a[href]{cursor:pointer;text-decoration:underline}
+.demo-strip .kitoltendo{font-size:.72rem;margin:2px 4px}
+</style>
+
+<style>
+.demo-banner{position:relative;z-index:120;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 18px;min-height:48px;padding:7px 16px;border-bottom:1px solid rgba(116,38,44,.18);background:#f3eee5;color:#51483f;text-align:center;font:400 .72rem/1.35 "DM Sans",sans-serif}
+.demo-banner a{color:#74262c;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:600px){.demo-banner{min-height:48px;flex-direction:column;gap:2px;padding:6px 12px;font-size:.75rem;line-height:1.3}}
+</style>
 </head>
 
-
-
-
-
-
-
 <body>
+  <aside class="demo-banner" aria-label="Felső bemutató jelzés"><span>Bemutató oldal – a FORNERIVA fiktív étterem</span><a href="https://sandigital.hu">← Vissza a Sandigital-Network Kft. oldalára</a></aside>
 
-
-
-
-
-
-
-  <header class="topbar"><div class="shell topbar-inner"><a class="brand" href="index.html" aria-label="FORNERIVA főoldal">FORNERIVA<small>Pizza &amp; Fuoco</small></a><a class="back-link" href="index.html"><span aria-hidden="true">←</span> Vissza a főoldalra</a></div></header>
+  <header class="topbar"><div class="shell topbar-inner"><a class="brand" href="index.html" aria-description="Főoldal">FORNERIVA<small>Pizza &amp; Fuoco</small></a><a class="back-link" href="index.html"><span aria-hidden="true"><svg width="1em" height="1em" style="vertical-align:-.125em;flex:none" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12H3m8-8-8 8 8 8"/></svg></span> Vissza a főoldalra</a></div></header>
 
 
 
@@ -693,7 +736,7 @@
 
 
 
-    <section class="intro" aria-labelledby="page-title"><div class="shell intro-inner"><div><div class="eyebrow">Tavolo · FORNERIVA</div><h1 id="page-title">Találkozzunk <em>az asztalnál.</em></h1></div><div><p class="intro-copy">Egy hosszú beszélgetés, egy frissen sült pizza, egy pohár bor. Válassz időpontot, mi pedig várunk.</p><span class="folio">01 / A te estéd</span></div></div></section>
+    <section class="intro" aria-labelledby="page-title"><div class="shell intro-inner"><div><div class="eyebrow">Tavolo · FORNERIVA</div><h1 id="page-title">Találkozzunk <em>az asztalnál.</em></h1></div><div><p class="intro-copy">Egy hosszú beszélgetés, egy frissen sült pizza, egy pohár bor. Próbáld ki, hogyan foglalnál asztalt!</p><span class="folio">01 / A te estéd</span></div></div></section>
 
 
 
@@ -709,7 +752,10 @@
 
 
 
-      <form class="form-card" id="bookingForm"><div class="form-topline"><h2>Asztalfoglalás</h2><span aria-hidden="true">R.</span></div><p class="form-lead">Add meg, mikor érkeznél és hányan jöttök. Az e-mail elküldése után visszaigazoljuk a foglalási igényt.</p>
+      <div>
+      <p class="booking-demo">Bemutató űrlap. Az űrlap nem küld adatot, és valódi foglalás nem jön létre.</p>
+      <noscript><p>JavaScript nélkül az űrlap gombja inaktív.</p></noscript>
+      <form class="form-card" id="bookingForm" method="post" action="#"><div class="form-topline"><h2>Asztalfoglalás</h2><span aria-hidden="true">R.</span></div><p class="form-lead">Válassz időpontot és létszámot. A kipróbáláshoz használj kitalált nevet és telefonszámot.</p>
 
 
 
@@ -781,7 +827,7 @@
 
 
 
-        <div class="form-actions"><button class="submit" type="submit">Foglalási kérés előkészítése <span aria-hidden="true">→</span></button><p class="notice">A gomb megnyitja az e-mail-alkalmazásodat az előre kitöltött kéréssel. A foglalás a levél elküldése és az étterem visszaigazolása után érvényes.</p></div>
+        <div class="form-actions"><button class="submit" type="submit" disabled>Foglalási kérés előkészítése <span aria-hidden="true"><svg width="1em" height="1em" style="vertical-align:-.125em;flex:none" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></span></button><p class="notice" id="mailNotice" hidden>A gomb megnyitja az e-mail-alkalmazásodat az előre kitöltött kéréssel. A foglalás a levél elküldése és az étterem visszaigazolása után érvényes.</p></div>
 
 
 
@@ -789,7 +835,11 @@
 
 
 
+        <div id="bookingPending"><span class="kitoltendo" data-kitoltendo="foglalasi-email">Kitöltendő: foglalási e-mail-cím</span></div>
+        <p id="bookingStatus" role="status"></p>
       </form>
+      <a class="booking-privacy" href="adatvedelem.html">Adatvédelmi tájékoztató</a>
+      </div>
 
 
 
@@ -797,7 +847,7 @@
 
 
 
-      <aside class="contact" aria-label="Elérhetőségek"><div class="contact-kicker">Ci vediamo · Találkozzunk</div><h2>Egy jó este<br>már most elkezdődik.</h2><p>Ha kérdésed van a foglalással kapcsolatban, telefonon vagy e-mailben is elérsz bennünket.</p><div class="detail"><span>Cím</span><strong>[kitöltendő]</strong></div><div class="detail"><span>Nyitva</span><strong>[kitöltendő]</strong></div><div class="detail"><span>Telefon</span><strong>[kitöltendő]</strong></div><div class="detail"><span>E-mail</span><strong>[kitöltendő]</strong></div><div class="contact-stamp" aria-hidden="true">R</div></aside>
+      <aside class="contact" aria-label="Elérhetőségek"><div class="contact-kicker">Ci vediamo · Találkozzunk</div><h2>Egy jó este<br>már most elkezdődik.</h2><p>A FORNERIVA fiktív étterem. Telefonon és e-mailben sem lehet asztalt foglalni.</p><div class="detail"><span>Cím</span><strong><span class="kitoltendo" data-kitoltendo="etterem-cim">Kitöltendő: irányítószám, település, utca, házszám</span></strong></div><div class="detail"><span>Nyitva</span><strong><span class="kitoltendo" data-kitoltendo="etterem-nyitvatartas">Kitöltendő: heti nyitvatartás napi bontásban</span></strong></div><div class="detail"><span>Telefon</span><strong><span class="kitoltendo" data-kitoltendo="etterem-telefon">Kitöltendő: telefonszám</span></strong></div><div class="detail"><span>E-mail</span><strong><span class="kitoltendo" data-kitoltendo="etterem-email">Kitöltendő: e-mail-cím</span></strong></div><div class="contact-stamp" aria-hidden="true">R</div></aside>
 
 
 
@@ -821,7 +871,8 @@
 
 
 
-  <footer><div class="shell footer-inner"><a class="footer-home-button" href="index.html">Vissza a főoldalra ↗</a><span>© 2026 FORNERIVA · Pizza &amp; Fuoco</span></div></footer>
+  <footer><div class="shell footer-inner"><a class="footer-home-button" href="index.html">Vissza a főoldalra <svg width="1em" height="1em" style="vertical-align:-.125em;flex:none" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a><span>© <span id="year"></span> FORNERIVA · Pizza &amp; Fuoco</span></div></footer>
+<aside class="demo-strip" aria-label="Alsó bemutató jelzés">Bemutató weboldal · A FORNERIVA fiktív étterem. Készítette: <a href="https://sandigital.hu">Sandigital-Network Kft.</a></aside>
 
 
 
@@ -830,6 +881,8 @@
 
 
   <script>
+    const BOOKING_EMAIL = '';
+    document.getElementById('year').textContent=new Date().getFullYear();
 
 
 
@@ -837,6 +890,9 @@
 
 
 
+    const mailReady=/^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(BOOKING_EMAIL.trim());
+    document.getElementById('bookingPending').hidden=mailReady;
+    document.getElementById('mailNotice').hidden=!mailReady;
     const form=document.getElementById('bookingForm');
 
 
@@ -922,6 +978,10 @@
 
 
 
+      if(!mailReady){
+        document.getElementById('bookingStatus').textContent='Ez egy bemutató oldal, a foglalás nem kerül elküldésre. Valódi oldalon itt indulna a foglalási kérés.';
+        return;
+      }
       const data=new FormData(form);
 
 
@@ -1010,7 +1070,7 @@
 
 
 
-      location.href='mailto:ciao@forneriva.hu?subject='+encodeURIComponent('Asztalfoglalási kérés – FORNERIVA')+'&body='+encodeURIComponent(details);
+      location.href='mailto:'+BOOKING_EMAIL.trim()+'?subject='+encodeURIComponent('Asztalfoglalási kérés – FORNERIVA')+'&body='+encodeURIComponent(details);
 
 
 
@@ -1026,6 +1086,8 @@
 
 
 
+    window.addEventListener('pagehide', () => form.reset());
+    form.querySelector('button[type="submit"]').disabled=false;
   </script>
 
 
