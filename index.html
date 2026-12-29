@@ -241,6 +241,8 @@ p,li,dd{overflow-wrap:break-word;-webkit-hyphens:none;hyphens:none}
 html.intro-done .hero-lines path{transition:none}
 .hero-lead{margin-top:26px;max-width:34em;font-size:clamp(1.03rem,.95rem + .35vw,1.2rem);color:var(--muted)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero-promise{flex-basis:100%;margin-bottom:6px;color:var(--indigo);font:700 clamp(1.05rem,1rem + .3vw,1.25rem)/1.35 var(--f-display);text-wrap:balance}
+.hero-promise strong{color:var(--red-600);font-weight:inherit}
 .hero-points{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:.92rem;font-weight:600;color:var(--indigo)}
 .hero-points li{display:inline-flex;align-items:center;gap:.5em}
 .hero-points li::before{content:"";width:16px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--red),var(--indigo))}
@@ -492,6 +494,15 @@ html.js .draw.is-drawn path,html.reveal-all .draw path{stroke-dashoffset:0;trans
   .svc-cta:hover .ic{transform:translateX(4px)}
 }
 .svc:focus-within::after{transform:scaleY(1)}
+.svc-hosting{margin-top:clamp(32px,5vw,64px);background:#fff;border:1px solid var(--indigo-100);border-radius:var(--radius)}
+.svc-hosting::after{transform:none}
+.svc-hosting p{max-width:62em}
+.svc-hosting .hosting-note{color:var(--indigo);font-weight:700}
+.svc-hosting h4{margin:26px 0 16px;padding-top:22px;border-top:1px solid var(--line);font:700 1.2rem/1.3 var(--f-display);color:var(--indigo-900)}
+.hosting-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 32px;margin-bottom:10px}
+.hosting-list li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;font-size:1rem;font-weight:600;line-height:1.5}
+.hosting-list svg{width:24px;height:24px;fill:none;stroke:var(--indigo);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:740px){.hosting-list{grid-template-columns:1fr}}
 @media (max-width:899px){
   .svc-grid{grid-template-columns:1fr}
   .svc-aside{position:static}
@@ -898,8 +909,13 @@ dialog.dlg[open]{display:grid;place-items:center;padding:clamp(10px,3vw,32px)}
 .qp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:clamp(22px,4vw,36px) clamp(20px,4vw,40px) 0}
 .qp-head h2{font-family:var(--f-display);font-weight:720;font-size:clamp(1.6rem,1.3rem + 1.2vw,2.3rem);line-height:1.05;letter-spacing:-.035em;color:var(--indigo-900);margin-top:10px}
 .qp-body{padding:18px clamp(20px,4vw,40px) clamp(24px,4vw,40px)}
-.demo-note{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--red-50);color:#7A0A12;font-size:.92rem;line-height:1.45}
-.demo-note b{display:inline-block;padding:.12em .55em;border-radius:999px;background:var(--red);color:#fff;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;margin-top:.1em}
+.demo-note{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:var(--red-50);color:#7A0A12;font-size:.92rem;line-height:1.45}
+.demo-note b{flex:none;padding:.12em .55em;border-radius:999px;background:var(--red);color:#fff;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:519px){
+  .demo-note{gap:8px;padding:12px 10px;font-size:.875rem}
+  .demo-note b{font-size:.65rem;letter-spacing:.025em;padding:.22em .5em}
+  .demo-note span{min-width:0;overflow-wrap:anywhere}
+}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;margin-top:22px}
 .field{display:flex;flex-direction:column;gap:7px;min-width:0}
 .field.full{grid-column:1 / -1}
@@ -917,6 +933,36 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:2.8em;backgro
 @media (hover:hover){ .input:hover{border-color:#B9B7D3} }
 .input:focus-visible{outline:none;border-color:var(--indigo);box-shadow:0 0 0 4px rgba(43,32,128,.14)}
 .input[aria-invalid="true"]{border-color:var(--red-600);box-shadow:0 0 0 4px rgba(225,5,13,.10)}
+.service-toggle{position:relative;text-align:left;padding-right:2.55em;overflow-wrap:anywhere}
+.service-toggle::after{
+  content:"";position:absolute;right:1.15em;top:50%;width:9px;height:9px;
+  border:solid var(--indigo);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);
+}
+.service-toggle[aria-expanded="true"]{border-color:var(--indigo)}
+.service-toggle[aria-expanded="true"]::after{transform:translateY(-25%) rotate(225deg)}
+.service-list{
+  position:absolute;z-index:2;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  padding:6px;border:1px solid #D9D8E8;border-radius:16px;background:#fff;
+  box-shadow:0 14px 40px -10px rgba(18,14,64,.28);color:var(--indigo-900);user-select:none;
+}
+.service-group{padding:9px 10px 5px;font-size:.78rem;line-height:1.4;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+.service-list [role="option"]{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;
+  padding:9px 10px;border-radius:10px;font-size:.95rem;line-height:1.4;cursor:pointer;overflow-wrap:anywhere;
+}
+.service-list [role="option"].active{background:var(--red-50)}
+.service-list [aria-selected="true"]{font-weight:700}
+.service-list [aria-selected="true"]::after{
+  content:"";flex:none;width:8px;height:14px;margin:0 5px 3px;border:solid var(--red);
+  border-width:0 2.5px 2.5px 0;transform:rotate(45deg);
+}
+.service-list > [role="option"]{position:relative;margin-top:9px}
+.service-list > [role="option"]::before{content:"";position:absolute;top:-5px;left:8px;right:8px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:no-preference){
+  .service-toggle::after{transition:transform var(--d-fast) var(--ease-out)}
+  .service-list{animation:service-in .16s var(--ease-out)}
+  @keyframes service-in{from{opacity:0;transform:translateY(4px)}}
+}
 .err{display:flex;gap:6px;align-items:flex-start;font-size:.86rem;font-weight:600;color:var(--red-600);min-height:0}
 .err:empty{display:none}
 .err::before{content:"!";flex:none;width:17px;height:17px;border-radius:50%;background:var(--red-600);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;margin-top:.12em}
@@ -1231,6 +1277,7 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:2.8em;backgro
       </h1>
       <p class="hero-lead">Egyedi, modern és mobilbarát weboldalakat készítünk, amelyek érthetően mutatják be a vállalkozásodat, és egyszerűvé teszik a kapcsolatfelvételt.</p>
       <div class="hero-ctas">
+        <p class="hero-promise">Weboldalkészítéstől az üzemeltetésig – <strong>minden egy kézben.</strong></p>
         <button type="button" class="btn" data-quote>Beszéljünk a weboldaladról<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         <a class="btn btn-ghost" href="#bemutatok" data-scroll>Megnézem a bemutatókat</a>
       </div>
@@ -1379,6 +1426,28 @@ select.input{appearance:none;-webkit-appearance:none;padding-right:2.8em;backgro
         </div>
       </article>
     </div>
+  </div>
+  <div class="wrap">
+    <article class="svc svc-hosting" data-reveal>
+      <span class="svc-num" aria-hidden="true">05</span>
+      <h3>Webtárhely és teljes körű ügyintézés</h3>
+      <div class="svc-body">
+        <p>A weboldalad elkészítésétől az élesítésen át a folyamatos üzemeltetésig minden technikai feladatot átvállalunk. Igény esetén saját szerverünkön biztosítunk tárhelyet, vagy meghatalmazásod alapján eljárunk a meglévő tárhely-, domain- és DNS-szolgáltatódnál.</p>
+        <p class="hosting-note">Neked csak a vállalkozásoddal kell foglalkoznod, a technikai hátteret mi intézzük.</p>
+        <h4>Szolgáltatásaink</h4>
+        <ul class="hosting-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h1m-1 11h1"/></svg>Webtárhely biztosítása saját szerverünkön</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>Domainregisztráció és domainátköltöztetés ügyintézése</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5H9zM2 16h6v5H2zm14 0h6v5h-6zM12 8v4m-7 4v-4h14v4"/></svg>DNS-beállítások kezelése</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-4-4m4 14H3l4 4"/></svg>Weboldalak költöztetése</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>SSL-tanúsítványok kezelése</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2"/></svg>Biztonsági mentések és helyreállítás</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>Folyamatos rendelkezésreállás-figyelés</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2ZM8 9h8m-8 4h5"/></svg>Technikai kapcsolattartás külső szolgáltatókkal</li>
+        </ul>
+        <button type="button" class="svc-cta" data-quote="Teljes körű webes szolgáltatás">Erről kérek ajánlatot<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -14146,15 +14215,22 @@ html, body {
               <input class="input" id="q-company" name="company" type="text" maxlength="150" autocomplete="organization">
             </div>
             <div class="field full">
-              <label for="q-service">Igényelt szolgáltatás <span class="req" aria-hidden="true">*</span></label>
+              <label for="q-service" id="q-service-label">Igényelt szolgáltatás <span class="req" aria-hidden="true">*</span></label>
               <select class="input" id="q-service" name="service" required aria-describedby="q-service-err">
                 <option value="">Válassz a listából…</option>
                 <option>Egyedi bemutatkozó weboldal</option>
                 <option>Landing oldal (egyoldalas)</option>
                 <option>Meglévő honlap megújítása</option>
                 <option>Weboldal-kiegészítő funkciók</option>
+                <option>Webtárhely és üzemeltetés</option>
+                <option>Domain- és DNS-ügyintézés</option>
+                <option>Meglévő weboldal költöztetése</option>
+                <option>Teljes körű webes szolgáltatás</option>
                 <option>Segítsetek dönteni</option>
               </select>
+              <button hidden type="button" class="input service-toggle" id="service-toggle" role="combobox"
+                aria-expanded="false" aria-controls="service-list" aria-required="true"
+                aria-labelledby="q-service-label" aria-describedby="q-service-err"></button>
               <p class="err" id="q-service-err" aria-live="polite"></p>
             </div>
             <div class="field full">
@@ -14183,6 +14259,10 @@ html, body {
         <p class="form-status" style="color:var(--indigo)" aria-live="polite" data-copy-status></p>
       </div>
     </div>
+  </div>
+  <div hidden class="service-list" id="service-list" role="listbox" aria-labelledby="q-service-label" data-lenis-prevent>
+    <div role="group" aria-labelledby="service-web"><div class="service-group" id="service-web">Weboldal</div></div>
+    <div role="group" aria-labelledby="service-host"><div class="service-group" id="service-host">Tárhely és ügyintézés</div></div>
   </div>
 </dialog>
 
@@ -14646,6 +14726,119 @@ html, body {
   var formStatus = $('[data-form-status]');
   var touched = {};
 
+  // Az érték és az űrlapadat továbbra is az eredeti selectből származik.
+  var serviceToggle = $('#service-toggle');
+  var syncService = (function(){
+    var list = $('#service-list'), panel = $('.quote-panel');
+    var groups = $$('[role="group"]', list);
+    var active = -1;
+    var rows = Array.from(fService.options).slice(1).map(function(option, i){
+      var row = document.createElement('div');
+      row.id = 'service-option-' + option.index;
+      row.setAttribute('role', 'option');
+      row.textContent = option.text;
+      (groups[Math.floor(i / 4)] || list).appendChild(row);
+      row.addEventListener('pointermove', function(e){
+        if (e.pointerType === 'mouse') highlight(i, false);
+      });
+      row.addEventListener('click', function(){ choose(i); });
+      return row;
+    });
+
+    function sync(){
+      serviceToggle.textContent = fService.options[fService.selectedIndex].text;
+      serviceToggle.setAttribute('aria-invalid', fService.getAttribute('aria-invalid') || 'false');
+      rows.forEach(function(row, i){ row.setAttribute('aria-selected', i + 1 === fService.selectedIndex); });
+    }
+    function closeList(){
+      list.hidden = true;
+      serviceToggle.setAttribute('aria-expanded', 'false');
+      serviceToggle.removeAttribute('aria-activedescendant');
+    }
+    function highlight(i, reveal){
+      if (active >= 0) rows[active].classList.remove('active');
+      active = clamp(i, 0, rows.length - 1);
+      var row = rows[active];
+      row.classList.add('active');
+      serviceToggle.setAttribute('aria-activedescendant', row.id);
+      if (!reveal) return;
+      if (!active) list.scrollTop = 0;
+      else if (row.offsetTop < list.scrollTop) list.scrollTop = row.offsetTop - 6;
+      else if (row.offsetTop + row.offsetHeight > list.scrollTop + list.clientHeight)
+        list.scrollTop = row.offsetTop + row.offsetHeight - list.clientHeight + 6;
+    }
+    function position(){
+      if (list.hidden) return;
+      var rect = serviceToggle.getBoundingClientRect(), bounds = panel.getBoundingClientRect();
+      if (rect.bottom <= bounds.top || rect.top >= bounds.bottom) return closeList();
+      var viewport = window.visualViewport;
+      var top = viewport ? viewport.offsetTop : 0;
+      var bottom = top + (viewport ? viewport.height : window.innerHeight);
+      var above = rect.top - top - 14, below = bottom - rect.bottom - 14;
+      list.style.left = rect.left + 'px';
+      list.style.width = rect.width + 'px';
+      var up = below < list.scrollHeight + 2 && above > below;
+      list.style.maxHeight = Math.max(0, up ? above : below) + 'px';
+      list.style.top = (up ? rect.top - 6 - list.offsetHeight : rect.bottom + 6) + 'px';
+    }
+    function openList(last){
+      serviceToggle.focus({preventScroll:true});
+      list.hidden = false;
+      serviceToggle.setAttribute('aria-expanded', 'true');
+      position();
+      highlight(fService.selectedIndex ? fService.selectedIndex - 1 : last ? rows.length - 1 : 0, true);
+    }
+    function choose(i){
+      closeList();
+      fService.selectedIndex = i + 1;
+      fService.dispatchEvent(new Event('input', {bubbles:true}));
+      fService.dispatchEvent(new Event('change', {bubbles:true}));
+      serviceToggle.focus({preventScroll:true});
+    }
+    serviceToggle.addEventListener('click', function(){ if (list.hidden) openList(false); else closeList(); });
+    serviceToggle.addEventListener('keydown', function(e){
+      var key = e.key;
+      if (key === 'Tab') return closeList();
+      if (key === 'Escape' && list.hidden) return;
+      if (!['ArrowDown','ArrowUp','Home','End','Enter',' ','Escape'].includes(key)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (key === 'Escape') return closeList();
+      if (list.hidden) {
+        openList(key === 'ArrowUp');
+        if (key !== 'Home' && key !== 'End') return;
+      }
+      if (key === 'Enter' || key === ' ') return choose(active);
+      highlight(key === 'Home' ? 0 : key === 'End' ? rows.length - 1 : active + (key === 'ArrowDown' ? 1 : -1), true);
+    });
+    list.addEventListener('mousedown', function(e){ e.preventDefault(); });
+    serviceToggle.addEventListener('blur', function(){
+      closeList();
+      fService.dispatchEvent(new Event('blur'));
+    });
+    quoteD.el.addEventListener('pointerdown', function(e){
+      if (!list.contains(e.target) && !serviceToggle.contains(e.target)) closeList();
+    });
+    quoteD.el.addEventListener('cancel', function(e){
+      if (!list.hidden) { e.preventDefault(); e.stopImmediatePropagation(); closeList(); }
+    }, true);
+    quoteD.el.addEventListener('close', closeList);
+    panel.addEventListener('scroll', position);
+    panel.addEventListener('transitionend', position);
+    window.addEventListener('resize', position);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', position);
+      window.visualViewport.addEventListener('scroll', position);
+    }
+    form.addEventListener('reset', function(){ closeList(); setTimeout(sync, 0); });
+    fService.addEventListener('change', sync);
+    sync();
+    $('#q-service-label').htmlFor = serviceToggle.id;
+    fService.hidden = true;
+    serviceToggle.hidden = false;
+    return sync;
+  })();
+
   function openQuote(opener, service){
     var fromWork = opener && opener.closest && opener.closest('#work-dialog');
     var fromMenu = opener && opener.closest && opener.closest('#menu');
@@ -14657,8 +14850,12 @@ html, body {
     }
     if (service && !sendButton.disabled) {
       var ok = Array.prototype.some.call(fService.options, function(o){ return o.value === service || o.text === service; });
-      if (ok) fService.value = service;
+      if (ok) {
+        fService.value = service;
+        if (touched['q-service-err']) check(rules[2]);
+      }
     }
+    syncService();
     var go = function(){ quoteD.open(realOpener); };
     if (menuD.isOpen()) { menuD.st.opener = null; menuD.close(go); }
     else if (workD.isOpen()) { workD.st.opener = null; workD.close(go); }
@@ -14681,6 +14878,7 @@ html, body {
     var msg = rule[2](rule[0].value);
     document.getElementById(rule[1]).textContent = msg;
     if (msg) rule[0].setAttribute('aria-invalid', 'true'); else rule[0].removeAttribute('aria-invalid');
+    if (rule[0] === fService) syncService();
     return !msg;
   }
   rules.forEach(function(r){
@@ -14707,7 +14905,7 @@ html, body {
     rules.forEach(function(r){ touched[r[1]] = true; if (!check(r)) { bad++; if (!firstBad) firstBad = r[0]; } });
     if (bad) {
       formStatus.textContent = bad === 1 ? 'Egy mezőt még javítani kell.' : bad + ' mezőt még javítani kell.';
-      firstBad.focus();
+      (firstBad === fService ? serviceToggle : firstBad).focus();
       return;
     }
     formStatus.textContent = '';
@@ -14719,7 +14917,7 @@ html, body {
       ['Elképzelés', fMsg.value.trim()]
     ].filter(function(row){ return row[1]; });
     var payload = new FormData(form);
-    var fields = [fName, fEmail, fCompany, fService, fMsg, sendButton];
+    var fields = [fName, fEmail, fCompany, fService, serviceToggle, fMsg, sendButton];
     function setSending(active){
       fields.forEach(function(field){ field.disabled = active; });
       sendButton.firstChild.nodeValue = active ? 'Küldés folyamatban…' : 'Ajánlatkérés elküldése';

@@ -80,34 +80,92 @@ function composeQuote(PHPMailer $mail, string $name, string $email, string $comp
     $reply = 'mailto:' . str_replace('%40', '@', rawurlencode($email));
     $name = escapeHtml($name);
     $service = escapeHtml($service);
+    preg_match('/^.{0,120}/us', $message, $intro);
+    $preview = escapeHtml(preg_replace('/\s+/u', ' ', $intro[0])) . (strlen($intro[0]) < strlen($message) ? '…' : '');
     $message = nl2br(escapeHtml($message), false);
     $contacts = ['E-mail' => $email];
     if ($company !== '') {
         $contacts['Vállalkozás neve'] = $company;
     }
+    $wrap = 'word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere';
     $cells = '';
     foreach ($contacts as $label => $value) {
-        $cells .= '<td class="contact" valign="top" style="padding:12px 8px;word-break:break-word">'
-            . '<div style="font-size:13px;color:#526180">' . $label . '</div>' . escapeHtml($value) . '</td>';
+        $text = escapeHtml($value);
+        if ($label === 'E-mail') {
+            $text = '<a href="' . $reply . '" class="email" style="color:#293985;text-decoration:underline;word-break:break-all">' . $text . '</a>';
+        }
+        $cells .= '<tr><td class="rule" style="border-top:1px solid #e1e4ed;padding:15px 0;' . $wrap . '">'
+            . '<div class="muted" style="font-size:13px;line-height:19px;color:#626a7d;padding-bottom:3px">' . $label . '</div>'
+            . '<div style="font-size:16px;line-height:24px">' . $text . '</div></td></tr>';
     }
 
     $mail->Body = <<<HTML
 <!doctype html>
-<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Új ajánlatkérés</title>
-<style>@media(max-width:480px){.contact{display:block!important;width:auto!important}.content{padding:16px!important}}</style>
+<style>
+@media only screen and (max-width:480px){
+  .outer{padding:14px 10px!important}
+  .inset{padding-left:20px!important;padding-right:20px!important}
+  .reply{width:100%!important}
+}
+@media (prefers-color-scheme:dark){
+  .canvas{background-color:#101323!important}
+  .card{background-color:#1c2134!important;color:#f5f6ff!important}
+  .muted{color:#c1c8dc!important}
+  .rule{border-color:#404961!important}
+  .email{color:#bdcbff!important}
+  .tag{background-color:#502637!important;color:#ffdce2!important}
+  .message{background-color:#262d43!important;color:#f5f6ff!important;border-color:#404961!important;border-left-color:#ff5969!important}
+}
+</style>
 </head>
-<body style="margin:0;background:#eef2fa;color:#17254a;font:16px/1.55 Arial,sans-serif">
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:620px;margin:auto;background:#fff;table-layout:fixed">
-<tr><td style="background:#122454;color:#fff;padding:22px 24px;font-size:22px;font-weight:bold">Új ajánlatkérés</td></tr>
-<tr><td class="content" style="padding:26px;overflow-wrap:anywhere;word-wrap:break-word">
-<div style="font-size:24px;font-weight:bold">$name</div>
-<div style="font-size:18px;font-weight:bold;color:#304c91">$service</div>
-<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin:20px 0;background:#f2f5fc;table-layout:fixed"><tr>$cells</tr></table>
-<div style="border:1px solid #d5deef;border-radius:10px;padding:16px"><strong>Üzenet</strong><br>$message</div>
-<p style="margin:24px 0"><a href="$reply" style="display:inline-block;background:#c51932;color:#fff;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:8px">Válasz az ügyfélnek</a></p>
-<div style="border-top:1px solid #d5deef;padding-top:14px;color:#526180;font-size:13px">Beküldés ideje (Budapest) · $time</div>
-</td></tr></table></body></html>
+<body class="canvas" style="margin:0;padding:0;background-color:#f1f3f7;font-family:Arial,Helvetica,sans-serif">
+<div style="display:none;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;mso-hide:all">$service – $preview</div>
+<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="canvas" bgcolor="#f1f3f7" style="width:100%;table-layout:fixed;background-color:#f1f3f7">
+<tr><td class="outer" align="center" style="padding:32px 16px">
+<!--[if mso]><table role="presentation" width="600" border="0" cellspacing="0" cellpadding="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="card" bgcolor="#ffffff" style="width:100%;max-width:600px;table-layout:fixed;border-radius:20px;background-color:#ffffff;color:#171c3b;font-family:Arial,Helvetica,sans-serif;text-align:left">
+<tr><td class="inset" bgcolor="#17194e" style="background-color:#17194e;border-radius:20px 20px 0 0;border-bottom:4px solid #e1050d;padding:26px 34px;color:#ffffff">
+  <div style="font-size:12px;line-height:18px;font-weight:bold;letter-spacing:2.5px">SANDIGITAL</div>
+  <h1 style="margin:6px 0 0;font-size:28px;line-height:34px;font-weight:bold">Új ajánlatkérés</h1>
+</td></tr>
+<tr><td class="inset" style="padding:28px 34px 0;$wrap">
+  <div style="font-size:24px;line-height:31px;font-weight:bold">$name</div>
+  <div style="padding:10px 0 22px">
+    <span class="tag" style="display:inline-block;background-color:#fdecee;color:#a71028;border-radius:12px;padding:7px 12px;font-size:14px;line-height:20px;font-weight:bold">$service</span>
+  </div>
+  <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;table-layout:fixed;font-family:Arial,Helvetica,sans-serif;color:inherit">
+    $cells
+  </table>
+</td></tr>
+<tr><td class="inset" style="padding:10px 34px 24px">
+  <div class="message" style="background-color:#f7f8fc;border:1px solid #e1e4ed;border-left:4px solid #e1050d;border-radius:12px;padding:17px 18px;font-size:16px;line-height:26px;color:#252b49;$wrap">
+    <div style="font-size:14px;line-height:20px;font-weight:bold;padding-bottom:8px">Üzenet</div>
+    $message
+  </div>
+</td></tr>
+<tr><td class="inset" style="padding:0 34px 28px">
+  <table role="presentation" class="reply" width="240" border="0" cellpadding="0" cellspacing="0" style="width:240px;max-width:100%">
+    <tr><td align="center" bgcolor="#d10818" style="background-color:#d10818;border-radius:12px;mso-padding-alt:15px 12px">
+      <a href="$reply" style="display:block;padding:15px 12px;color:#ffffff;text-decoration:none;font:bold 16px/22px Arial,Helvetica,sans-serif">Válasz az ügyfélnek</a>
+    </td></tr>
+  </table>
+</td></tr>
+<tr><td class="inset muted rule" style="padding:18px 34px 22px;border-top:1px solid #e1e4ed;color:#626a7d;font-size:13px;line-height:21px">
+  Beküldés ideje (Budapest) · <span style="white-space:nowrap">$time</span><br>
+  A levél a sandigital.hu űrlapjáról érkezett.
+</td></tr>
+</table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr>
+</table>
+</body>
+</html>
 HTML;
 }
 
@@ -132,6 +190,10 @@ if (!in_array($service, [
     'Landing oldal (egyoldalas)',
     'Meglévő honlap megújítása',
     'Weboldal-kiegészítő funkciók',
+    'Webtárhely és üzemeltetés',
+    'Domain- és DNS-ügyintézés',
+    'Meglévő weboldal költöztetése',
+    'Teljes körű webes szolgáltatás',
     'Segítsetek dönteni',
 ], true)) {
     respond(422, 'Válassz szolgáltatást a listából.');
