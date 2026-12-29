@@ -14127,22 +14127,23 @@ html, body {
     </div>
     <div class="qp-body">
       <div class="qp-step" data-qp-form>
-        <p class="demo-note" id="demo-note"><b>Bemutató mód</b><span>Ez az oldal jelenleg bemutató változat: az űrlap ellenőrzi a megadott adatokat, de üzenetet nem küld el.</span></p>
-        <form id="quote-form" novalidate aria-describedby="demo-note">
+        <p class="demo-note" id="demo-note"><b>Ajánlatkérés</b><span>A megadott e-mail-címedre válaszolunk. Küldés előtt ellenőrizd, hogy helyesen írtad-e be.</span></p>
+        <form id="quote-form" method="post" action="ajanlatkeres.php" novalidate aria-describedby="demo-note">
+          <input type="text" name="website" hidden tabindex="-1" autocomplete="off">
           <div class="form-grid">
             <div class="field">
               <label for="q-name">Név <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" id="q-name" name="name" type="text" autocomplete="name" required aria-describedby="q-name-err">
+              <input class="input" id="q-name" name="name" type="text" maxlength="100" autocomplete="name" required aria-describedby="q-name-err">
               <p class="err" id="q-name-err" aria-live="polite"></p>
             </div>
             <div class="field">
               <label for="q-email">E-mail-cím <span class="req" aria-hidden="true">*</span></label>
-              <input class="input" id="q-email" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="q-email-err" placeholder="nev@vallalkozas.hu">
+              <input class="input" id="q-email" name="email" type="email" maxlength="254" inputmode="email" autocomplete="email" required aria-describedby="q-email-err" placeholder="nev@vallalkozas.hu">
               <p class="err" id="q-email-err" aria-live="polite"></p>
             </div>
             <div class="field full">
               <label for="q-company">Vállalkozás neve <span class="opt">(opcionális)</span></label>
-              <input class="input" id="q-company" name="company" type="text" autocomplete="organization">
+              <input class="input" id="q-company" name="company" type="text" maxlength="150" autocomplete="organization">
             </div>
             <div class="field full">
               <label for="q-service">Igényelt szolgáltatás <span class="req" aria-hidden="true">*</span></label>
@@ -14158,22 +14159,22 @@ html, body {
             </div>
             <div class="field full">
               <label for="q-msg">Az elképzelés rövid leírása <span class="req" aria-hidden="true">*</span></label>
-              <textarea class="input" id="q-msg" name="message" required aria-describedby="q-msg-hint q-msg-err" placeholder="Pl. mivel foglalkozol, kiknek szólna az oldal, mi a legfontosabb, amit a látogató megtegyen."></textarea>
+              <textarea class="input" id="q-msg" name="message" maxlength="5000" required aria-describedby="q-msg-hint q-msg-err" placeholder="Pl. mivel foglalkozol, kiknek szólna az oldal, mi a legfontosabb, amit a látogató megtegyen."></textarea>
               <small id="q-msg-hint" class="sr-only">Legalább 10 karakter.</small>
               <p class="err" id="q-msg-err" aria-live="polite"></p>
             </div>
           </div>
           <div class="form-foot">
             <p class="form-status" role="alert" data-form-status></p>
-            <button type="submit" class="btn btn-block">Ajánlatkérés összeállítása<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-            <small>A *-gal jelölt mezők kitöltése szükséges. Bemutató módban semmilyen adat nem kerül továbbításra.</small>
+            <button type="submit" class="btn btn-block">Ajánlatkérés elküldése<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <small>A *-gal jelölt mezők kitöltése szükséges.</small>
           </div>
         </form>
       </div>
       <div class="qp-step qp-success" data-qp-success hidden>
         <span class="ok-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h3 tabindex="-1" data-success-title>Az ajánlatkérésed összeállt.</h3>
-        <p><strong>Bemutató mód:</strong> az üzenet nem került elküldésre, mert ez az oldal jelenleg nem kapcsolódik levelezőrendszerhez. Az alábbi összefoglalót kimásolhatod.</p>
+        <h3 tabindex="-1" data-success-title>Elküldtük az ajánlatkérésed.</h3>
+        <p>Köszönjük a megkeresést! Az alábbi összefoglalót kimásolhatod.</p>
         <dl class="summary" data-summary></dl>
         <div class="qp-actions">
           <button type="button" class="btn" data-copy>Összefoglaló másolása</button>
@@ -14654,7 +14655,7 @@ html, body {
       rules.forEach(function(r){ document.getElementById(r[1]).textContent = ''; r[0].removeAttribute('aria-invalid'); });
       successStep.hidden = true; formStep.hidden = false; formStatus.textContent = '';
     }
-    if (service) {
+    if (service && !sendButton.disabled) {
       var ok = Array.prototype.some.call(fService.options, function(o){ return o.value === service || o.text === service; });
       if (ok) fService.value = service;
     }
@@ -14698,8 +14699,10 @@ html, body {
     }, 260);
   }
 
-  form.addEventListener('submit', function(e){
+  var sendButton = form.querySelector('button[type="submit"]');
+  form.addEventListener('submit', async function(e){
     e.preventDefault();
+    if (sendButton.disabled || formStep.hidden) return;
     var firstBad = null, bad = 0;
     rules.forEach(function(r){ touched[r[1]] = true; if (!check(r)) { bad++; if (!firstBad) firstBad = r[0]; } });
     if (bad) {
@@ -14711,10 +14714,30 @@ html, body {
     var data = [
       ['Név', fName.value.trim()],
       ['E-mail-cím', fEmail.value.trim()],
-      ['Vállalkozás', fCompany.value.trim() || '–'],
+      ['Vállalkozás', fCompany.value.trim()],
       ['Szolgáltatás', fService.value],
       ['Elképzelés', fMsg.value.trim()]
-    ];
+    ].filter(function(row){ return row[1]; });
+    var payload = new FormData(form);
+    var fields = [fName, fEmail, fCompany, fService, fMsg, sendButton];
+    function setSending(active){
+      fields.forEach(function(field){ field.disabled = active; });
+      sendButton.firstChild.nodeValue = active ? 'Küldés folyamatban…' : 'Ajánlatkérés elküldése';
+    }
+    setSending(true);
+    try {
+      var response = await fetch(form.action, {method: 'POST', body: payload, redirect: 'error'});
+      var result = await response.json();
+      if (!response.ok || result.ok !== true) {
+        formStatus.textContent = result.message || 'A küldés nem sikerült. Próbáld újra később.';
+        setSending(false);
+        return;
+      }
+    } catch (error) {
+      formStatus.textContent = 'Nem kaptunk visszaigazolást. Ellenőrizd az internetkapcsolatod, majd próbáld újra később.';
+      setSending(false);
+      return;
+    }
     var dl = $('[data-summary]');
     dl.innerHTML = '';
     data.forEach(function(d){
@@ -14727,6 +14750,7 @@ html, body {
     $('[data-copy-status]').textContent = '';
     successStep.classList.remove('is-in');
     swapStep(formStep, successStep, function(){
+      setSending(false);
       successStep.classList.add('is-in');
       $('[data-success-title]').focus({ preventScroll: true });
     });
